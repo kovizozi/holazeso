@@ -726,7 +726,7 @@
    "last": "2026-11-27",
    "tomorrow": "2026-12-03",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 2,
    "week_mm": 14.8
   },
   "komlo": {
@@ -1265,7 +1265,7 @@
    "last": "2026-11-27",
    "tomorrow": "2026-12-03",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 0,
    "week_mm": 16.9
   },
   "siofok": {
