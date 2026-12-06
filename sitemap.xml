@@ -283,7 +283,7 @@
   <url>
     <loc>https://holazeso.hu/eso/komlo/</loc>
     <lastmod>2026-12-06</lastmod>
-    <!--h:d57bfb9e15f0-->
+    <!--h:464ad8943a64-->
   </url>
   <url>
     <loc>https://holazeso.hu/eso/szigetvar/</loc>
@@ -398,7 +398,7 @@
   <url>
     <loc>https://holazeso.hu/eso/mor/</loc>
     <lastmod>2026-12-06</lastmod>
-    <!--h:08448cae2b47-->
+    <!--h:22dcc6814be8-->
   </url>
   <url>
     <loc>https://holazeso.hu/eso/varpalota/</loc>
@@ -433,7 +433,7 @@
   <url>
     <loc>https://holazeso.hu/eso/csorna/</loc>
     <lastmod>2026-12-06</lastmod>
-    <!--h:e166f2679dfe-->
+    <!--h:3013abefa28b-->
   </url>
   <url>
     <loc>https://holazeso.hu/eso/szentgotthard/</loc>
@@ -618,7 +618,7 @@
   <url>
     <loc>https://holazeso.hu/eso/csenger/</loc>
     <lastmod>2026-12-06</lastmod>
-    <!--h:449fde882ef9-->
+    <!--h:99ff3dc99920-->
   </url>
   <url>
     <loc>https://holazeso.hu/eso/zahony/</loc>
@@ -721,6 +721,16 @@
     <!--h:16d80886ac47-->
   </url>
   <url>
+    <loc>https://holazeso.hu/ho/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <!--h:8e376b2f83ce-->
+  </url>
+  <url>
+    <loc>https://holazeso.hu/eghajlat/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <!--h:e98fc2617a48-->
+  </url>
+  <url>
     <loc>https://holazeso.hu/vizallas/</loc>
     <lastmod>2026-12-06</lastmod>
     <!--h:69ab0d1eaa24-->
@@ -769,15 +779,5 @@
     <loc>https://holazeso.hu/vizallas/ferto/</loc>
     <lastmod>2026-12-06</lastmod>
     <!--h:b0ae243f3ae7-->
-  </url>
-  <url>
-    <loc>https://holazeso.hu/ho/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <!--h:8e376b2f83ce-->
-  </url>
-  <url>
-    <loc>https://holazeso.hu/eghajlat/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <!--h:e98fc2617a48-->
   </url>
 </urlset>

@@ -236,7 +236,7 @@
    "last": "2026-11-27",
    "tomorrow": "2026-12-07",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 1,
    "water": {
     "km": 38,
     "level_cm": -189,
@@ -264,7 +264,7 @@
    "last": "2026-11-26",
    "tomorrow": "2026-12-07",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "tomorrow_prob": 0,
    "water": {
     "km": 31,
     "level_cm": 170,
@@ -733,7 +733,7 @@
    "last": "2026-11-28",
    "tomorrow": "2026-12-07",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 1,
    "water": {
     "km": 39,
     "level_cm": 44,
@@ -950,7 +950,7 @@
    "last": "2026-11-26",
    "tomorrow": "2026-12-07",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "tomorrow_prob": 0,
    "water": {
     "km": 36,
     "level_cm": 19,
