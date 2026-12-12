@@ -1,11 +1,11 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "places": {
   "ajka": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 58,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.3,
+   "tomorrow_prob": 75,
    "water": {
     "km": 33,
     "level_cm": 39,
@@ -13,13 +13,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 3.6
+   "week_mm": 5.4
   },
   "bacsalmas": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 60,
    "water": {
     "km": 52,
     "level_cm": 37,
@@ -27,13 +27,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 2.9
+   "week_mm": 10.5
   },
   "baja": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "tomorrow_prob": 48,
    "water": {
     "km": 29,
     "level_cm": 37,
@@ -41,20 +41,20 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 3.7
+   "week_mm": 9.3
   },
   "balassagyarmat": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.7,
-   "tomorrow_prob": 4,
-   "week_mm": 2.3
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.1,
+   "tomorrow_prob": 90,
+   "week_mm": 8.5
   },
   "balatonboglar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 30,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0,
+   "tomorrow_prob": 73,
    "water": {
     "km": 20,
     "level_cm": 39,
@@ -62,13 +62,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.4
+   "week_mm": 4.0
   },
   "balatonfured": {
-   "last": "2026-12-08",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 15,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 63,
    "water": {
     "km": 5,
     "level_cm": 40,
@@ -76,27 +76,27 @@
     "station": "Tihany rév",
     "water": "Balaton"
    },
-   "week_mm": 1.8
+   "week_mm": 3.1
   },
   "balmazujvaros": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.4,
-   "tomorrow_prob": 8,
-   "week_mm": 5.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.3,
+   "tomorrow_prob": 79,
+   "week_mm": 8.5
   },
   "barcs": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
    "tomorrow_prob": 23,
-   "week_mm": 1.7
+   "week_mm": 4.4
   },
   "batonyterenye": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.6,
+   "tomorrow_prob": 86,
    "water": {
     "km": 58,
     "level_cm": -231,
@@ -104,13 +104,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 3.0
+   "week_mm": 8.1
   },
   "battonya": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.8,
+   "tomorrow_prob": 57,
    "water": {
     "km": 42,
     "level_cm": -52,
@@ -118,13 +118,13 @@
     "station": "Makó",
     "water": "Maros"
    },
-   "week_mm": 7.7
+   "week_mm": 21.6
   },
   "bekes": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.8,
+   "tomorrow_prob": 71,
    "water": {
     "km": 45,
     "level_cm": 487,
@@ -132,13 +132,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 8.7
+   "week_mm": 18.1
   },
   "bekescsaba": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.6,
+   "tomorrow_prob": 71,
    "water": {
     "km": 46,
     "level_cm": 487,
@@ -146,20 +146,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 8.8
+   "week_mm": 19.4
   },
   "berettyoujfalu": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 12,
-   "week_mm": 7.9
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.8,
+   "tomorrow_prob": 78,
+   "week_mm": 14.6
   },
   "bicske": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.2,
-   "tomorrow_prob": 12,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.8,
+   "tomorrow_prob": 88,
    "water": {
     "km": 30,
     "level_cm": 50,
@@ -167,13 +167,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 5.6
+   "week_mm": 11.2
   },
   "bonyhad": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 47,
    "water": {
     "km": 35,
     "level_cm": 37,
@@ -181,13 +181,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 1.4
+   "week_mm": 5.0
   },
   "budapest": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 10,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.1,
+   "tomorrow_prob": 82,
    "water": {
     "km": 0,
     "level_cm": 50,
@@ -195,13 +195,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 3.4
+   "week_mm": 9.7
   },
   "buk": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 38,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 23,
    "water": {
     "km": 38,
     "level_cm": -3,
@@ -209,13 +209,13 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 4.4
+   "week_mm": 6.6
   },
   "cegled": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.9,
+   "tomorrow_prob": 71,
    "water": {
     "km": 29,
     "level_cm": -194,
@@ -223,20 +223,20 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 4.2
+   "week_mm": 7.8
   },
   "celldomolk": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0.1,
-   "tomorrow_prob": 30,
-   "week_mm": 4.1
+   "tomorrow_prob": 43,
+   "week_mm": 6.3
   },
   "csenger": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.8,
-   "tomorrow_prob": 67,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 5.8,
+   "tomorrow_prob": 90,
    "water": {
     "km": 38,
     "level_cm": -199,
@@ -244,13 +244,13 @@
     "station": "Tiszabecs",
     "water": "Tisza"
    },
-   "week_mm": 8.3
+   "week_mm": 13.9
   },
   "csongrad": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.7,
+   "tomorrow_prob": 66,
    "water": {
     "km": 35,
     "level_cm": 487,
@@ -258,13 +258,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 4.3
+   "week_mm": 10.1
   },
   "csorna": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 13,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.5,
+   "tomorrow_prob": 78,
    "water": {
     "km": 31,
     "level_cm": 162,
@@ -272,13 +272,13 @@
     "station": "Győr",
     "water": "Rába"
    },
-   "week_mm": 9.0
+   "week_mm": 13.7
   },
   "csurgo": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 15,
+   "tomorrow_prob": 25,
    "water": {
     "km": 26,
     "level_cm": -114,
@@ -286,13 +286,13 @@
     "station": "Őrtilos",
     "water": "Dráva"
    },
-   "week_mm": 2.1
+   "week_mm": 4.2
   },
   "dabas": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.0,
+   "tomorrow_prob": 76,
    "water": {
     "km": 40,
     "level_cm": 50,
@@ -300,20 +300,20 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.2
-  },
-  "debrecen": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.3,
-   "tomorrow_prob": 31,
    "week_mm": 7.0
   },
+  "debrecen": {
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.2,
+   "tomorrow_prob": 83,
+   "week_mm": 12.0
+  },
   "dombovar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 61,
    "water": {
     "km": 59,
     "level_cm": 42,
@@ -321,13 +321,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 1.1
+   "week_mm": 4.5
   },
   "dunakeszi": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 14,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.0,
+   "tomorrow_prob": 90,
    "water": {
     "km": 17,
     "level_cm": 50,
@@ -335,13 +335,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 1.7
+   "week_mm": 6.1
   },
   "dunaujvaros": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 80,
    "water": {
     "km": 36,
     "level_cm": 20,
@@ -349,13 +349,13 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 3.5
+   "week_mm": 7.7
   },
   "eger": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.6,
+   "tomorrow_prob": 78,
    "water": {
     "km": 49,
     "level_cm": -231,
@@ -363,13 +363,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 4.1
+   "week_mm": 7.3
   },
   "enying": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 13,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.3,
+   "tomorrow_prob": 73,
    "water": {
     "km": 15,
     "level_cm": 42,
@@ -377,13 +377,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 2.6
+   "week_mm": 6.2
   },
   "erd": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.4,
-   "tomorrow_prob": 10,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 82,
    "water": {
     "km": 15,
     "level_cm": 50,
@@ -391,13 +391,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 5.2
+   "week_mm": 10.7
   },
   "esztergom": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.1,
-   "tomorrow_prob": 9,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.3,
+   "tomorrow_prob": 90,
    "water": {
     "km": 40,
     "level_cm": 50,
@@ -405,13 +405,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 3.9
+   "week_mm": 10.7
   },
   "fehergyarmat": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.6,
-   "tomorrow_prob": 65,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 5.2,
+   "tomorrow_prob": 89,
    "water": {
     "km": 36,
     "level_cm": -199,
@@ -419,13 +419,13 @@
     "station": "Tiszabecs",
     "water": "Tisza"
    },
-   "week_mm": 4.2
+   "week_mm": 9.9
   },
   "fonyod": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 30,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 73,
    "water": {
     "km": 29,
     "level_cm": 39,
@@ -433,13 +433,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.5
+   "week_mm": 2.9
   },
   "godollo": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 80,
    "water": {
     "km": 26,
     "level_cm": 50,
@@ -447,13 +447,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 1.7
+   "week_mm": 5.5
   },
   "gyal": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 80,
    "water": {
     "km": 19,
     "level_cm": 50,
@@ -461,13 +461,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 1.5
+   "week_mm": 6.0
   },
   "gyomaendrod": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.9,
+   "tomorrow_prob": 69,
    "water": {
     "km": 23,
     "level_cm": 487,
@@ -475,13 +475,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 8.4
+   "week_mm": 14.5
   },
   "gyongyos": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.2,
+   "tomorrow_prob": 75,
    "water": {
     "km": 35,
     "level_cm": -231,
@@ -489,13 +489,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 5.3
+   "week_mm": 12.3
   },
   "gyor": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 18,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.8,
+   "tomorrow_prob": 80,
    "water": {
     "km": 0,
     "level_cm": 162,
@@ -503,41 +503,41 @@
     "station": "Győr",
     "water": "Rába"
    },
-   "week_mm": 6.8
+   "week_mm": 11.4
   },
   "gyula": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
-   "week_mm": 10.1
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.6,
+   "tomorrow_prob": 77,
+   "week_mm": 23.8
   },
   "hajduboszormeny": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.3,
-   "tomorrow_prob": 10,
-   "week_mm": 4.4
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.7,
+   "tomorrow_prob": 81,
+   "week_mm": 7.7
   },
   "hajdunanas": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 10,
-   "week_mm": 3.2
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.5,
+   "tomorrow_prob": 81,
+   "week_mm": 5.8
   },
   "hajduszoboszlo": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.5,
-   "tomorrow_prob": 14,
-   "week_mm": 6.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.5,
+   "tomorrow_prob": 81,
+   "week_mm": 10.5
   },
   "hatvan": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 76,
    "water": {
     "km": 38,
     "level_cm": -231,
@@ -545,13 +545,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 1.5
+   "week_mm": 4.0
   },
   "hodmezovasarhely": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 62,
    "water": {
     "km": 23,
     "level_cm": 100,
@@ -559,13 +559,13 @@
     "station": "Szeged",
     "water": "Tisza"
    },
-   "week_mm": 4.8
+   "week_mm": 15.6
   },
   "janoshalma": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 60,
    "water": {
     "km": 60,
     "level_cm": 37,
@@ -573,13 +573,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 3.3
+   "week_mm": 10.2
   },
   "jaszbereny": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.7,
+   "tomorrow_prob": 63,
    "water": {
     "km": 15,
     "level_cm": -231,
@@ -587,20 +587,20 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 3.6
+   "week_mm": 6.3
   },
   "kalocsa": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
-   "week_mm": 2.5
+   "tomorrow_prob": 63,
+   "week_mm": 7.8
   },
   "kaposvar": {
    "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 50,
    "water": {
     "km": 60,
     "level_cm": 39,
@@ -608,13 +608,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.6
+   "week_mm": 2.5
   },
   "kapuvar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 25,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 73,
    "water": {
     "km": 32,
     "level_cm": -3,
@@ -622,13 +622,13 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 8.8
+   "week_mm": 12.5
   },
   "karcag": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.0,
+   "tomorrow_prob": 73,
    "water": {
     "km": 57,
     "level_cm": 487,
@@ -636,20 +636,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 6.5
+   "week_mm": 9.7
   },
   "kazincbarcika": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 1,
-   "week_mm": 2.2
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.2,
+   "tomorrow_prob": 76,
+   "week_mm": 3.8
   },
   "kecskemet": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.2,
+   "tomorrow_prob": 76,
    "water": {
     "km": 47,
     "level_cm": -194,
@@ -657,13 +657,13 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 3.9
+   "week_mm": 8.7
   },
   "keszthely": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 23,
+   "tomorrow_prob": 43,
    "water": {
     "km": 49,
     "level_cm": 39,
@@ -671,20 +671,20 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.3
+   "week_mm": 3.2
   },
   "kiskoros": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
-   "week_mm": 2.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.5,
+   "tomorrow_prob": 63,
+   "week_mm": 7.1
   },
   "kiskunfelegyhaza": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 12,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.7,
+   "tomorrow_prob": 66,
    "water": {
     "km": 56,
     "level_cm": 100,
@@ -692,13 +692,13 @@
     "station": "Szeged",
     "water": "Tisza"
    },
-   "week_mm": 3.0
+   "week_mm": 7.9
   },
   "kiskunhalas": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.2,
+   "tomorrow_prob": 66,
    "water": {
     "km": 54,
     "level_cm": 100,
@@ -706,13 +706,13 @@
     "station": "Szeged",
     "water": "Tisza"
    },
-   "week_mm": 3.1
+   "week_mm": 9.5
   },
   "kisujszallas": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.9,
+   "tomorrow_prob": 71,
    "water": {
     "km": 42,
     "level_cm": 487,
@@ -720,20 +720,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 6.7
+   "week_mm": 10.0
   },
   "kisvarda": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 53,
-   "week_mm": 2.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 5.3,
+   "tomorrow_prob": 84,
+   "week_mm": 7.8
   },
   "komlo": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "tomorrow_prob": 41,
    "water": {
     "km": 39,
     "level_cm": 37,
@@ -741,20 +741,20 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 1.5
+   "week_mm": 5.5
   },
   "kormend": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 28,
-   "week_mm": 2.3
+   "tomorrow_prob": 8,
+   "week_mm": 3.3
   },
   "koszeg": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 28,
+   "tomorrow_prob": 13,
    "water": {
     "km": 37,
     "level_cm": -3,
@@ -762,13 +762,13 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 3.2
+   "week_mm": 4.3
   },
   "lajosmizse": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.5,
+   "tomorrow_prob": 78,
    "water": {
     "km": 50,
     "level_cm": -194,
@@ -776,13 +776,13 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 3.7
+   "week_mm": 8.2
   },
   "lenti": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 13,
+   "tomorrow_prob": 28,
    "water": {
     "km": 41,
     "level_cm": -114,
@@ -790,13 +790,13 @@
     "station": "Őrtilos",
     "water": "Dráva"
    },
-   "week_mm": 2.2
+   "week_mm": 3.2
   },
   "letenye": {
    "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 25,
+   "tomorrow_prob": 20,
    "water": {
     "km": 16,
     "level_cm": -114,
@@ -804,13 +804,13 @@
     "station": "Őrtilos",
     "water": "Dráva"
    },
-   "week_mm": 1.7
+   "week_mm": 2.1
   },
   "mako": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 61,
    "water": {
     "km": 0,
     "level_cm": -52,
@@ -818,13 +818,13 @@
     "station": "Makó",
     "water": "Maros"
    },
-   "week_mm": 5.0
+   "week_mm": 18.5
   },
   "marcali": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 13,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0,
+   "tomorrow_prob": 53,
    "water": {
     "km": 49,
     "level_cm": 39,
@@ -832,13 +832,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.4
+   "week_mm": 2.6
   },
   "mateszalka": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 63,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.8,
+   "tomorrow_prob": 89,
    "water": {
     "km": 52,
     "level_cm": -199,
@@ -846,13 +846,13 @@
     "station": "Tiszabecs",
     "water": "Tisza"
    },
-   "week_mm": 2.6
+   "week_mm": 7.9
   },
   "mezobereny": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.9,
+   "tomorrow_prob": 71,
    "water": {
     "km": 37,
     "level_cm": 487,
@@ -860,20 +860,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 8.4
+   "week_mm": 15.8
   },
   "mezocsat": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
-   "week_mm": 3.6
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.9,
+   "tomorrow_prob": 75,
+   "week_mm": 6.3
   },
   "mezokovacshaza": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.0,
+   "tomorrow_prob": 75,
    "water": {
     "km": 39,
     "level_cm": -52,
@@ -881,13 +881,13 @@
     "station": "Makó",
     "water": "Maros"
    },
-   "week_mm": 8.4
+   "week_mm": 23.4
   },
   "mezokovesd": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.0,
+   "tomorrow_prob": 73,
    "water": {
     "km": 49,
     "level_cm": -231,
@@ -895,13 +895,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 4.1
+   "week_mm": 7.6
   },
   "mezotur": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.8,
+   "tomorrow_prob": 63,
    "water": {
     "km": 16,
     "level_cm": 487,
@@ -909,20 +909,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 7.0
+   "week_mm": 11.1
   },
   "miskolc": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 6,
-   "week_mm": 2.0
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.2,
+   "tomorrow_prob": 84,
+   "week_mm": 3.4
   },
   "mohacs": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 57,
    "water": {
     "km": 1,
     "level_cm": 37,
@@ -930,13 +930,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 1.1
+   "week_mm": 8.4
   },
   "monor": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 76,
    "water": {
     "km": 35,
     "level_cm": 50,
@@ -944,13 +944,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.5
+   "week_mm": 6.6
   },
   "mor": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.2,
+   "tomorrow_prob": 65,
    "water": {
     "km": 36,
     "level_cm": 20,
@@ -958,13 +958,13 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 5.9
+   "week_mm": 7.7
   },
   "morahalom": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 60,
    "water": {
     "km": 20,
     "level_cm": 100,
@@ -972,13 +972,13 @@
     "station": "Szeged",
     "water": "Tisza"
    },
-   "week_mm": 2.7
+   "week_mm": 11.5
   },
   "mosonmagyarovar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.9,
+   "tomorrow_prob": 93,
    "water": {
     "km": 31,
     "level_cm": 27,
@@ -986,13 +986,13 @@
     "station": "Nagybajcs",
     "water": "Duna"
    },
-   "week_mm": 16.6
+   "week_mm": 20.7
   },
   "nagyatad": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 18,
+   "tomorrow_prob": 40,
    "water": {
     "km": 46,
     "level_cm": -114,
@@ -1000,13 +1000,13 @@
     "station": "Őrtilos",
     "water": "Dráva"
    },
-   "week_mm": 1.6
+   "week_mm": 2.9
   },
   "nagykanizsa": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 18,
+   "tomorrow_prob": 38,
    "water": {
     "km": 26,
     "level_cm": -114,
@@ -1014,13 +1014,13 @@
     "station": "Őrtilos",
     "water": "Dráva"
    },
-   "week_mm": 1.4
+   "week_mm": 2.4
   },
   "nagykoros": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.2,
+   "tomorrow_prob": 76,
    "water": {
     "km": 34,
     "level_cm": -194,
@@ -1028,27 +1028,27 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 3.9
+   "week_mm": 7.8
   },
   "nyirbator": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 53,
-   "week_mm": 2.9
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.1,
+   "tomorrow_prob": 82,
+   "week_mm": 8.1
   },
   "nyiregyhaza": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 37,
-   "week_mm": 2.2
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.1,
+   "tomorrow_prob": 87,
+   "week_mm": 6.0
   },
   "oroshaza": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 66,
    "water": {
     "km": 35,
     "level_cm": 487,
@@ -1056,13 +1056,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 7.6
+   "week_mm": 17.6
   },
   "oroszlany": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.6,
-   "tomorrow_prob": 25,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 86,
    "water": {
     "km": 39,
     "level_cm": 20,
@@ -1070,27 +1070,27 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 5.2
+   "week_mm": 9.4
   },
   "ozd": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 3,
-   "week_mm": 3.4
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.0,
+   "tomorrow_prob": 82,
+   "week_mm": 6.2
   },
   "paks": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
-   "week_mm": 3.0
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 59,
+   "week_mm": 6.6
   },
   "pannonhalma": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 18,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.8,
+   "tomorrow_prob": 80,
    "water": {
     "km": 17,
     "level_cm": 162,
@@ -1098,13 +1098,13 @@
     "station": "Győr",
     "water": "Rába"
    },
-   "week_mm": 7.3
+   "week_mm": 12.1
   },
   "papa": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 28,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.5,
+   "tomorrow_prob": 75,
    "water": {
     "km": 42,
     "level_cm": 162,
@@ -1112,13 +1112,13 @@
     "station": "Győr",
     "water": "Rába"
    },
-   "week_mm": 4.7
+   "week_mm": 8.4
   },
   "paszto": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.7,
+   "tomorrow_prob": 86,
    "water": {
     "km": 57,
     "level_cm": -231,
@@ -1126,13 +1126,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 2.7
+   "week_mm": 8.6
   },
   "pecs": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "tomorrow_prob": 41,
    "water": {
     "km": 32,
     "level_cm": -48,
@@ -1140,13 +1140,13 @@
     "station": "Drávaszabolcs",
     "water": "Dráva"
    },
-   "week_mm": 2.4
+   "week_mm": 12.7
   },
   "pecsvarad": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 47,
    "water": {
     "km": 27,
     "level_cm": 37,
@@ -1154,13 +1154,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 4.0
+   "week_mm": 11.0
   },
   "petervasara": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.6,
+   "tomorrow_prob": 78,
    "water": {
     "km": 55,
     "level_cm": -231,
@@ -1168,27 +1168,27 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 3.4
+   "week_mm": 6.2
   },
   "polgar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 6,
-   "week_mm": 3.8
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.0,
+   "tomorrow_prob": 75,
+   "week_mm": 5.7
   },
   "puspokladany": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.9,
-   "tomorrow_prob": 4,
-   "week_mm": 6.8
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.4,
+   "tomorrow_prob": 73,
+   "week_mm": 10.5
   },
   "rackeve": {
-   "last": "2026-12-08",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.3,
+   "tomorrow_prob": 82,
    "water": {
     "km": 27,
     "level_cm": 20,
@@ -1196,13 +1196,13 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 2.3
+   "week_mm": 5.7
   },
   "retsag": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.8,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.8,
+   "tomorrow_prob": 90,
    "water": {
     "km": 49,
     "level_cm": 50,
@@ -1210,20 +1210,20 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.3
+   "week_mm": 9.1
   },
   "salgotarjan": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 0,
-   "week_mm": 4.2
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.7,
+   "tomorrow_prob": 86,
+   "week_mm": 9.1
   },
   "sarbogard": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.3,
+   "tomorrow_prob": 73,
    "water": {
     "km": 34,
     "level_cm": 20,
@@ -1231,27 +1231,27 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 1.8
+   "week_mm": 5.2
   },
   "sarkad": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 24,
-   "week_mm": 10.5
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.0,
+   "tomorrow_prob": 76,
+   "week_mm": 23.4
   },
   "sarospatak": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.4,
-   "tomorrow_prob": 39,
-   "week_mm": 1.4
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.3,
+   "tomorrow_prob": 88,
+   "week_mm": 8.2
   },
   "sarvar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 38,
+   "tomorrow_prob": 13,
    "water": {
     "km": 56,
     "level_cm": -3,
@@ -1259,20 +1259,20 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 3.4
+   "week_mm": 6.0
   },
   "satoraljaujhely": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 35,
-   "week_mm": 1.3
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.0,
+   "tomorrow_prob": 84,
+   "week_mm": 7.2
   },
   "siofok": {
    "last": "2026-11-27",
-   "tomorrow": "2026-12-12",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 28,
+   "tomorrow_prob": 38,
    "water": {
     "km": 1,
     "level_cm": 42,
@@ -1280,13 +1280,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 0.6
+   "week_mm": 0.9
   },
   "sopron": {
    "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 25,
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.7,
+   "tomorrow_prob": 50,
    "water": {
     "km": 6,
     "level_cm": -3,
@@ -1294,13 +1294,13 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 6.3
+   "week_mm": 6.8
   },
   "szarvas": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.5,
+   "tomorrow_prob": 69,
    "water": {
     "km": 0,
     "level_cm": 487,
@@ -1308,13 +1308,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 7.3
+   "week_mm": 12.6
   },
   "szazhalombatta": {
-   "last": "2026-12-08",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.2,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.6,
+   "tomorrow_prob": 82,
    "water": {
     "km": 22,
     "level_cm": 50,
@@ -1322,20 +1322,20 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 3.9
+   "week_mm": 8.0
   },
   "szecseny": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.3,
-   "tomorrow_prob": 2,
-   "week_mm": 1.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.2,
+   "tomorrow_prob": 86,
+   "week_mm": 6.9
   },
   "szeged": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.3,
+   "tomorrow_prob": 61,
    "water": {
     "km": 1,
     "level_cm": 100,
@@ -1343,13 +1343,13 @@
     "station": "Szeged",
     "water": "Tisza"
    },
-   "week_mm": 2.8
+   "week_mm": 14.8
   },
   "szeghalom": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.0,
+   "tomorrow_prob": 74,
    "water": {
     "km": 50,
     "level_cm": 487,
@@ -1357,13 +1357,13 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 8.6
+   "week_mm": 15.4
   },
   "szekesfehervar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 12,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.5,
+   "tomorrow_prob": 82,
    "water": {
     "km": 14,
     "level_cm": 20,
@@ -1371,13 +1371,13 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 2.8
+   "week_mm": 5.7
   },
   "szekszard": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 0,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0,
+   "tomorrow_prob": 45,
    "water": {
     "km": 39,
     "level_cm": 37,
@@ -1385,13 +1385,13 @@
     "station": "Mohács",
     "water": "Duna"
    },
-   "week_mm": 3.2
+   "week_mm": 6.7
   },
   "szentendre": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.6,
-   "tomorrow_prob": 12,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.9,
+   "tomorrow_prob": 90,
    "water": {
     "km": 19,
     "level_cm": 50,
@@ -1399,13 +1399,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.3
+   "week_mm": 8.1
   },
   "szentes": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.8,
+   "tomorrow_prob": 66,
    "water": {
     "km": 32,
     "level_cm": 487,
@@ -1413,20 +1413,20 @@
     "station": "Szarvas",
     "water": "Hármas-Körös"
    },
-   "week_mm": 4.8
+   "week_mm": 10.8
   },
   "szentgotthard": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
-   "week_mm": 1.0
+   "tomorrow_prob": 5,
+   "week_mm": 1.3
   },
   "szigetszentmiklos": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 6,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.0,
+   "tomorrow_prob": 82,
    "water": {
     "km": 17,
     "level_cm": 50,
@@ -1434,13 +1434,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.1
+   "week_mm": 6.5
   },
   "szigetvar": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 13,
+   "tomorrow_prob": 33,
    "water": {
     "km": 54,
     "level_cm": -48,
@@ -1448,13 +1448,13 @@
     "station": "Drávaszabolcs",
     "water": "Dráva"
    },
-   "week_mm": 1.2
+   "week_mm": 2.9
   },
   "szob": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.4,
-   "tomorrow_prob": 9,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.4,
+   "tomorrow_prob": 90,
    "water": {
     "km": 38,
     "level_cm": 50,
@@ -1462,13 +1462,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 5.2
+   "week_mm": 12.6
   },
   "szolnok": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 4,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.9,
+   "tomorrow_prob": 63,
    "water": {
     "km": 1,
     "level_cm": -194,
@@ -1476,13 +1476,13 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 6.7
+   "week_mm": 9.3
   },
   "szombathely": {
    "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 45,
+   "tomorrow_prob": 5,
    "water": {
     "km": 54,
     "level_cm": -3,
@@ -1490,13 +1490,13 @@
     "station": "Fertőrákos",
     "water": "Fertő"
    },
-   "week_mm": 2.2
+   "week_mm": 3.1
   },
   "tab": {
-   "last": "2026-11-27",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 18,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.1,
+   "tomorrow_prob": 45,
    "water": {
     "km": 20,
     "level_cm": 42,
@@ -1504,13 +1504,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 0.4
+   "week_mm": 1.3
   },
   "tamasi": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "tomorrow_prob": 75,
    "water": {
     "km": 35,
     "level_cm": 42,
@@ -1518,13 +1518,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 1.6
+   "week_mm": 4.4
   },
   "tapolca": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 38,
+   "tomorrow_prob": 60,
    "water": {
     "km": 32,
     "level_cm": 39,
@@ -1532,13 +1532,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 1.8
+   "week_mm": 3.1
   },
   "tata": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.4,
-   "tomorrow_prob": 18,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.1,
+   "tomorrow_prob": 88,
    "water": {
     "km": 50,
     "level_cm": 162,
@@ -1546,13 +1546,13 @@
     "station": "Győr",
     "water": "Rába"
    },
-   "week_mm": 5.9
+   "week_mm": 11.6
   },
   "tatabanya": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.7,
-   "tomorrow_prob": 18,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.2,
+   "tomorrow_prob": 86,
    "water": {
     "km": 47,
     "level_cm": 20,
@@ -1560,13 +1560,13 @@
     "station": "Agárd",
     "water": "Velencei-tó"
    },
-   "week_mm": 7.3
+   "week_mm": 12.8
   },
   "tiszafured": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 2.3,
+   "tomorrow_prob": 71,
    "water": {
     "km": 50,
     "level_cm": -231,
@@ -1574,13 +1574,13 @@
     "station": "Kisköre (alsó)",
     "water": "Tisza"
    },
-   "week_mm": 4.4
+   "week_mm": 7.2
   },
   "tiszakecske": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.9,
+   "tomorrow_prob": 67,
    "water": {
     "km": 27,
     "level_cm": -194,
@@ -1588,34 +1588,34 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 5.4
+   "week_mm": 9.4
   },
   "tiszaujvaros": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 6,
-   "week_mm": 3.6
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.0,
+   "tomorrow_prob": 75,
+   "week_mm": 5.4
   },
   "tiszavasvari": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.4,
-   "tomorrow_prob": 8,
-   "week_mm": 2.7
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.9,
+   "tomorrow_prob": 78,
+   "week_mm": 5.7
   },
   "tokaj": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.7,
-   "tomorrow_prob": 16,
-   "week_mm": 2.3
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 4.8,
+   "tomorrow_prob": 82,
+   "week_mm": 7.0
   },
   "torokszentmiklos": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.4,
+   "tomorrow_prob": 65,
    "water": {
     "km": 18,
     "level_cm": -194,
@@ -1623,13 +1623,13 @@
     "station": "Szolnok",
     "water": "Tisza"
    },
-   "week_mm": 6.3
+   "week_mm": 9.0
   },
   "totkomlos": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.8,
+   "tomorrow_prob": 66,
    "water": {
     "km": 29,
     "level_cm": -52,
@@ -1637,13 +1637,13 @@
     "station": "Makó",
     "water": "Maros"
    },
-   "week_mm": 7.3
+   "week_mm": 21.4
   },
   "vac": {
-   "last": "2026-12-09",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.9,
-   "tomorrow_prob": 14,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 3.3,
+   "tomorrow_prob": 90,
    "water": {
     "km": 32,
     "level_cm": 50,
@@ -1651,13 +1651,13 @@
     "station": "Budapest",
     "water": "Duna"
    },
-   "week_mm": 2.5
+   "week_mm": 7.2
   },
   "varpalota": {
-   "last": "2026-12-08",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.4,
+   "tomorrow_prob": 60,
    "water": {
     "km": 33,
     "level_cm": 42,
@@ -1665,13 +1665,13 @@
     "station": "Siófok",
     "water": "Balaton"
    },
-   "week_mm": 3.4
+   "week_mm": 4.4
   },
   "vasarosnameny": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.9,
-   "tomorrow_prob": 43,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 5.9,
+   "tomorrow_prob": 85,
    "water": {
     "km": 48,
     "level_cm": -199,
@@ -1679,13 +1679,13 @@
     "station": "Tiszabecs",
     "water": "Tisza"
    },
-   "week_mm": 3.5
+   "week_mm": 9.6
   },
   "veszprem": {
-   "last": "2026-12-08",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0,
-   "tomorrow_prob": 23,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0.2,
+   "tomorrow_prob": 78,
    "water": {
     "km": 20,
     "level_cm": 40,
@@ -1693,27 +1693,27 @@
     "station": "Tihany rév",
     "water": "Balaton"
    },
-   "week_mm": 2.0
+   "week_mm": 3.3
   },
   "zahony": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 1.5,
-   "tomorrow_prob": 35,
-   "week_mm": 4.4
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 6.9,
+   "tomorrow_prob": 85,
+   "week_mm": 15.2
   },
   "zalaegerszeg": {
    "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 20,
-   "week_mm": 3.0
-  },
-  "zalaszentgrot": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
+   "tomorrow": "2026-12-13",
    "tomorrow_mm": 0,
    "tomorrow_prob": 33,
+   "week_mm": 3.9
+  },
+  "zalaszentgrot": {
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 0,
+   "tomorrow_prob": 38,
    "water": {
     "km": 60,
     "level_cm": 39,
@@ -1721,13 +1721,13 @@
     "station": "Balatonakali",
     "water": "Balaton"
    },
-   "week_mm": 2.3
+   "week_mm": 4.5
   },
   "zirc": {
-   "last": "2026-12-10",
-   "tomorrow": "2026-12-12",
-   "tomorrow_mm": 0.1,
-   "tomorrow_prob": 35,
+   "last": "2026-12-11",
+   "tomorrow": "2026-12-13",
+   "tomorrow_mm": 1.0,
+   "tomorrow_prob": 75,
    "water": {
     "km": 39,
     "level_cm": 40,
@@ -1735,7 +1735,7 @@
     "station": "Tihany rév",
     "water": "Balaton"
    },
-   "week_mm": 5.4
+   "week_mm": 8.4
   }
  }
 }
