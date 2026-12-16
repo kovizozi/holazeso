@@ -47,7 +47,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 1,
    "week_mm": 13.3
   },
   "balatonboglar": {
@@ -152,7 +152,7 @@
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 20.7
   },
   "bicske": {
@@ -306,7 +306,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "tomorrow_prob": 0,
    "week_mm": 19.0
   },
   "dombovar": {
@@ -516,21 +516,21 @@
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 2,
    "week_mm": 14.7
   },
   "hajdunanas": {
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 2,
    "week_mm": 11.9
   },
   "hajduszoboszlo": {
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "tomorrow_prob": 0,
    "week_mm": 16.2
   },
   "hatvan": {
@@ -642,7 +642,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 0,
    "week_mm": 7.4
   },
   "kecskemet": {
@@ -726,7 +726,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 1,
    "week_mm": 14.7
   },
   "komlo": {
@@ -838,7 +838,7 @@
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 6,
    "water": {
     "km": 52,
     "level_cm": -200,
@@ -866,7 +866,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 11.1
   },
   "mezokovacshaza": {
@@ -887,7 +887,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "water": {
     "km": 49,
     "level_cm": -222,
@@ -915,7 +915,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 2,
    "week_mm": 5.7
   },
   "mohacs": {
@@ -1034,14 +1034,14 @@
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 2,
    "week_mm": 14.9
   },
   "nyiregyhaza": {
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 12.3
   },
   "oroshaza": {
@@ -1076,7 +1076,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 0,
+   "tomorrow_prob": 1,
    "week_mm": 9.3
   },
   "paks": {
@@ -1174,7 +1174,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 10.1
   },
   "puspokladany": {
@@ -1202,7 +1202,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 1,
    "water": {
     "km": 49,
     "level_cm": 172,
@@ -1265,7 +1265,7 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 12.5
   },
   "siofok": {
@@ -1594,21 +1594,21 @@
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 9.0
   },
   "tiszavasvari": {
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 0,
    "week_mm": 11.8
   },
   "tokaj": {
    "last": "2026-12-13",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 1,
+   "tomorrow_prob": 0,
    "week_mm": 13.2
   },
   "torokszentmiklos": {
@@ -1671,7 +1671,7 @@
    "last": "2026-12-14",
    "tomorrow": "2026-12-17",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 2,
+   "tomorrow_prob": 0,
    "water": {
     "km": 48,
     "level_cm": -200,
