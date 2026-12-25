@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:17:40Z",
+  "updated": "2026-12-25T18:17:42Z",
   "sources": [
     "telex.hu",
     "HVG",
@@ -11,6 +11,21 @@
     "BOON"
   ],
   "items": [
+    {
+      "title": "Újra megnyitották a cigándi tározó zsilipjét, 1,5 millió köbméter vizet juttatnak a tájba",
+      "link": "https://index.hu/belfold/2026/12/25/gajdos-laszlo-tisza-vizszint-zsilipnyitas-cigand/",
+      "source": "Index",
+      "published": "2026-12-25T18:13:00Z",
+      "first_seen": "2026-12-25T18:17:42Z",
+      "ai": true,
+      "relevant": true,
+      "summary": "A Tisza vízszintjének emelkedése miatt karácsonykor újra megnyitották a cigándi tározó zsilipjét, és december 30-ig mintegy 1,5 millió köbméter vizet juttatnak a tájba. A vízvisszatartás célja a térség vízkészletének növelése és az aszályos időszak hatásainak mérséklése.",
+      "facts": {
+        "evidence": "karácsonykor ismét megnyitották a cigándi tározó zsilipjét",
+        "gate_status": "nyitva",
+        "fact_date": "2026-12-25"
+      }
+    },
     {
       "title": "Újra megnyitották a cigándi tározó zsilipeit, 1,5 millió köbméter vizet juttathatnak vissza a tájba",
       "link": "https://telex.hu/belfold/2026/12/25/gajdos-laszlo-cigandi-tarozo-megnyitottak",
