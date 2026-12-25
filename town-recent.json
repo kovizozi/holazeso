@@ -201,7 +201,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 5,
+   "tomorrow_prob": 3,
    "water": {
     "km": 38,
     "level_cm": 0,
@@ -264,7 +264,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 3,
+   "tomorrow_prob": 0,
    "water": {
     "km": 31,
     "level_cm": 151,
@@ -747,7 +747,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "tomorrow_prob": 5,
    "week_mm": 4.3
   },
   "koszeg": {
@@ -1286,7 +1286,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 15,
+   "tomorrow_prob": 23,
    "water": {
     "km": 6,
     "level_cm": 0,
@@ -1419,7 +1419,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 10,
+   "tomorrow_prob": 20,
    "week_mm": 3.4
   },
   "szigetszentmiklos": {
@@ -1482,7 +1482,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 8,
+   "tomorrow_prob": 3,
    "water": {
     "km": 54,
     "level_cm": 0,
@@ -1706,7 +1706,7 @@
    "last": "2026-12-24",
    "tomorrow": "2026-12-26",
    "tomorrow_mm": 0,
-   "tomorrow_prob": 5,
+   "tomorrow_prob": 0,
    "week_mm": 5.7
   },
   "zalaszentgrot": {
