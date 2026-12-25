@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25T07:51:42Z",
+  "updated": "2026-12-25T15:17:40Z",
   "sources": [
     "telex.hu",
     "HVG",
@@ -11,6 +11,20 @@
     "BOON"
   ],
   "items": [
+    {
+      "title": "Újra megnyitották a cigándi tározó zsilipeit, 1,5 millió köbméter vizet juttathatnak vissza a tájba",
+      "link": "https://telex.hu/belfold/2026/12/25/gajdos-laszlo-cigandi-tarozo-megnyitottak",
+      "source": "telex.hu",
+      "published": "2026-12-25T14:45:00Z",
+      "first_seen": "2026-12-25T15:17:40Z",
+      "ai": true,
+      "relevant": true,
+      "summary": "Karácsony első napján újra megnyitották a cigándi tározó zsilipeit, amelyek előreláthatóan december 30-áig nyitva maradnak. Ezzel körülbelül 1,5 millió köbméter víz kerülhet vissza a tájba.",
+      "facts": {
+        "evidence": "körülbelül 1,5 millió köbméter víz kerül vissza a tájba",
+        "stored_volume_m3": 1500000
+      }
+    },
     {
       "title": "Több mint egy métert emelkedett a vízszint egy hét alatt: visszatér az élet a hazai folyóvölgybe",
       "link": "https://www.penzcentrum.hu/hellovidek/20261123/tobb-mint-egy-metert-emelkedett-a-vizszint-egy-het-alatt-visszater-az-elet-a-hazai-folyovolgybe-1209518",
@@ -99,12 +113,12 @@
     }
   ],
   "latest_status": {
-    "stored_volume_m3": 2000000,
+    "stored_volume_m3": 1500000,
     "gate_status": null,
-    "fact_date": "2026-11-22",
-    "when": "2026-11-22",
-    "source": "hajdupress.hu",
-    "link": "https://hajdupress.hu/cikk/a-cigandi-arapaszto-tarozoba-kozel-2-millio-kobmeter-vizet-vezettek-a-tiszabol",
-    "title": "A cigándi árapasztó tározóba közel 2 millió köbméter vizet vezettek a Tiszából"
+    "fact_date": null,
+    "when": "2026-12-25",
+    "source": "telex.hu",
+    "link": "https://telex.hu/belfold/2026/12/25/gajdos-laszlo-cigandi-tarozo-megnyitottak",
+    "title": "Újra megnyitották a cigándi tározó zsilipeit, 1,5 millió köbméter vizet juttathatnak vissza a tájba"
   }
 }
