@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T18:17:42Z",
+  "updated": "2026-12-26T11:17:41Z",
   "sources": [
     "telex.hu",
     "HVG",
@@ -11,6 +11,21 @@
     "BOON"
   ],
   "items": [
+    {
+      "title": "Akcióba lépett a vízügy: újra megnyitották a nagy víztározó zsilipjeit",
+      "link": "https://www.agrarszektor.hu/fenntarthatosag/20261226/akcioba-lepett-a-vizugy-ujra-megnyitottak-a-nagy-viztarozo-zsilipjeit-66544",
+      "source": "Agrárszektor",
+      "published": "2026-12-26T11:02:00Z",
+      "first_seen": "2026-12-26T11:17:41Z",
+      "ai": true,
+      "relevant": true,
+      "summary": "A Cigándi-tározó zsilipjeit pénteken újra megnyitották, és december 30-ig mintegy másfél millió köbméter vizet juttatnak vissza a tájba a jövő évi aszályok enyhítése érdekében.",
+      "facts": {
+        "evidence": "újra megnyitották a Cigándi-tározó zsilipjeit pénteken. Ennek révén december 30-ig mintegy másfél millió köbméter vizet juttatnak vissza a tájba",
+        "gate_status": "nyitva",
+        "fact_date": "2026-12-25"
+      }
+    },
     {
       "title": "Újra megnyitották a cigándi tározó zsilipjét, 1,5 millió köbméter vizet juttatnak a tájba",
       "link": "https://index.hu/belfold/2026/12/25/gajdos-laszlo-tisza-vizszint-zsilipnyitas-cigand/",
