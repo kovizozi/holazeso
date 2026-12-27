@@ -436,6 +436,25 @@ Cloudflare Workers-en. A VAPID privát kulcs Wrangler secret-ként van tárolva
 **CORS**: csak a `holazeso.hu`/`holazeső.hu`/`xn--holazes-8mb.hu` originek
 engedélyezettek.
 
+## Hó-bejelentés (2026-12-27, egyelőre kikapcsolva)
+
+"Nálam havazik, X cm" bejelentés. A felhasználó kérésére védetten épült, és
+egyelőre NEM látszik: a `script.js` `SNOW_REPORT_ENABLED = false`, az űrlap
+(`#snow-report`, a láblécben) csak télen és `?bejelentes=1` esetén jelenik meg.
+A bejelentéseket sehol nem mutatjuk, és a keresési választ sem befolyásolják.
+
+- **Hely**: mindig a böngésző friss helymeghatározása (nem a keresett hely),
+  0,05°-ra (~5 km) kerekítve a kliensen és a workerben is.
+- **Worker** (`POST /report`): csak az éles originekről, legfeljebb 1 KB, pontosan
+  `lat`, `lon`, `snowing: true`, `depth_cm` (null vagy 0-300 egész) mezőkkel;
+  IP-nként 30 percenként 1 és naponta 4, összesen napi 300 (a KV napi 1000
+  írásából a push-nak is maradjon). Az IP-t nem tárolja, csak a napi sóval
+  képzett hash-t; 7 nap után a bejelentés kiesik. Egyetlen KV kulcs
+  (`snow_reports`).
+- **Olvasás**: csak a `REPORTS_TOKEN` secrettel védett `GET /reports` (a hash
+  nélkül). Bekapcsolás előtt az /az-oldalrol/ adatvédelmi szövegét is ki kell
+  egészíteni.
+
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 
 Telepíthető appként (Android "Install", iOS "Add to Home Screen"). A

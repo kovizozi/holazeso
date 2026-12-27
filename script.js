@@ -3155,6 +3155,54 @@ function parseSharedLocationFromURL() {
   if (snowLink && !SNOW_MODE && (month >= 11 || month <= 3)) snowLink.hidden = false;
 }
 
+// Hó-bejelentés ("nálam havazik, X cm"). Egyelőre KIKAPCSOLVA: a bejelentéseket
+// a worker gyűjti (POST /report), de sehol nem mutatjuk; az űrlap csak
+// ?bejelentes=1 esetén jelenik meg (kipróbáláshoz). A hely mindig a böngésző
+// friss helymeghatározása (nem a keresett hely, ami lehet egy település
+// oldala vagy beírt név), 0,05°-ra (~5 km) kerekítve; a worker is kerekít.
+// A visszaélés elleni korlátok (IP-nként 30 percenként 1, napi felső határ) a
+// workerben vannak, ld. holazeso-push-worker src/index.js.
+const SNOW_REPORT_ENABLED = false;
+{
+  const form = document.getElementById("snow-report");
+  const month = new Date().getMonth() + 1;
+  const forced = new URLSearchParams(location.search).get("bejelentes") === "1";
+  if (form && (SNOW_REPORT_ENABLED || forced) && (month >= 11 || month <= 3)) {
+    form.hidden = false;
+    const status = document.getElementById("snow-report-status");
+    const send = document.getElementById("snow-report-send");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const depthText = document.getElementById("snow-report-depth").value.trim();
+      const depth = depthText === "" ? null : Math.round(Number(depthText));
+      if (depth !== null && !(depth >= 0 && depth <= 300)) {
+        status.textContent = "A hóvastagság 0 és 300 cm között lehet.";
+        return;
+      }
+      send.disabled = true;
+      status.textContent = "helymeghatározás…";
+      try {
+        const pos = await detectLocation();
+        const round = v => Math.round(v * 20) / 20;
+        const res = await fetch(PUSH_WORKER_URL + "/report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lat: round(pos.lat), lon: round(pos.lon), snowing: true, depth_cm: depth }),
+        });
+        status.textContent = res.ok ? "Köszönjük, rögzítettük."
+          : res.status === 429 ? "Nemrég már jelentettél innen; fél óra múlva újra lehet."
+          : "Nem sikerült elküldeni, próbáld újra később.";
+      } catch (err) {
+        status.textContent = err && err.code === 1
+          ? "A bejelentéshez engedélyezni kell a helymeghatározást."
+          : "Nem sikerült elküldeni, próbáld újra később.";
+      } finally {
+        send.disabled = false;
+      }
+    });
+  }
+}
+
 const pagePlace = window.HOLAZESO_PLACE;
 const sharedLoc = pagePlace ? null : parseSharedLocationFromURL();
 if (pagePlace) {

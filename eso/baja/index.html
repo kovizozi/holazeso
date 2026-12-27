@@ -40,7 +40,7 @@
 }
 </script>
 <!-- A ?v=N cache-busting: script.js/style.css módosításnál bővítsd a számot -->
-<link rel="stylesheet" href="/style.css?v=112">
+<link rel="stylesheet" href="/style.css?v=113">
 </head>
 <body>
 
@@ -275,6 +275,15 @@
   <footer>
     <!-- Novembertől márciusig a script.js felfedi (hidden), ld. "snow-link". -->
     <p class="snow-link" id="snow-link" hidden><a href="/ho/">Hol esik a hó?</a></p>
+    <!-- Hó-bejelentés: egyelőre kikapcsolva (script.js SNOW_REPORT_ENABLED), csak
+         ?bejelentes=1-gyel jelenik meg; a bejelentéseket sehol nem mutatjuk. -->
+    <form class="snow-report" id="snow-report" hidden>
+      <p class="snow-report-q">Nálad most havazik? Jelentsd be!</p>
+      <label class="snow-report-depth">hóvastagság, ha tudod:
+        <input type="number" id="snow-report-depth" min="0" max="300" step="1" inputmode="numeric"> cm</label>
+      <button type="submit" id="snow-report-send">Havazik nálam</button>
+      <p class="snow-report-note" id="snow-report-status" aria-live="polite">A helyedet a böngésző kéri le, és kb. 5 km-re kerekítve tároljuk, IP-cím nélkül.</p>
+    </form>
     <nav class="footer-nav" aria-label="Oldalak"><a href="/">Hol esik most?</a> · <a href="/ho/">Hol esik a hó?</a> · <a href="/vizallas/">Vízállás ma</a> · <a href="/cigand/">Cigánd</a> · <a href="/eghajlat/">Éghajlat 1901 óta</a> · <a href="/az-oldalrol/">Az oldalról</a></nav>
     <p class="credits">
       holazeso.hu · Adatforrás: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
@@ -284,7 +293,7 @@
   </footer>
 
   <script>window.HOLAZESO_PLACE = {"name": "Baja", "lat": 46.181, "lon": 18.956, "countryCode": "HU"};</script>
-  <script src="/script.js?v=123"></script>
+  <script src="/script.js?v=124"></script>
   <script data-goatcounter="https://holazeso.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;5dc678fa1c1c4d7492c893821554ca4b&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
