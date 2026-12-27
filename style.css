@@ -550,13 +550,17 @@ html.radar-old-layout #result[data-phase="local"] ~ .loading {
    keresztül (script.js radarScaleK: a szélesség ÉS a magasság minimuma)
    állandó képpont marad. A layout-doboz a keresés elejétől végleges, a
    csúszást továbbra is csak transform adja (CLS 0). Alacsony kijelzőn
-   (min-height) a .fold a radar számára legalább 520 px-et tart. */
+   (min-height) a .fold a radar számára legalább 520 px-et tart.
+   A .fold legalább a nézetablak magasságú, de nőhet: ha a válaszok (télen
+   három blokk) elveszik a helyet, a radar akkor is megkapja a teljes
+   szélességéhez tartozó magasságot (62,86cqw = 220/350 a .loading
+   szélességéből), legfeljebb a nézetablak 60 %-át. Enélkül mobilon a radar
+   ~100 px magasra zsugorodott. */
 .fold {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--sp-3));
-  height: calc(100svh - var(--sp-3));
-  min-height: 520px;
+  min-height: max(520px, calc(100vh - var(--sp-3)));
+  min-height: max(520px, calc(100svh - var(--sp-3)));
 }
 
 .fold #result {
@@ -568,6 +572,7 @@ html.radar-old-layout #result[data-phase="local"] ~ .loading {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
 }
 
 .fold:has(> #result[hidden]) {
@@ -580,7 +585,8 @@ html.radar-old-layout #result[data-phase="local"] ~ .loading {
 
 .fold #radar-svg {
   flex: 1 1 0;
-  min-height: 0;
+  min-height: min(62.86cqw, 60vh);
+  min-height: min(62.86cqw, 60svh);
   height: 0;
   width: 100%;
   max-width: none;
@@ -3719,6 +3725,19 @@ body.vz-embed {
   background: var(--bg);
   color: var(--fg);
   border-radius: 8px;
+}
+
+.snow-report button[type="submit"] + button[type="submit"] {
+  margin-left: var(--sp-1);
+}
+
+/* Bejelentés a radaron: a csapadék piktogramja szaggatott, --fg színű keretben,
+   hogy ne keveredjen a modell-adatból jövő (akcentus színű) pöttyökkel. */
+.radar-report-ring {
+  fill: var(--bg);
+  stroke: var(--fg);
+  stroke-width: calc(1px / var(--k, 1));
+  stroke-dasharray: calc(2px / var(--k, 1)) calc(2px / var(--k, 1));
 }
 
 .snow-report-note {

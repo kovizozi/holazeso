@@ -436,24 +436,46 @@ Cloudflare Workers-en. A VAPID privát kulcs Wrangler secret-ként van tárolva
 **CORS**: csak a `holazeso.hu`/`holazeső.hu`/`xn--holazes-8mb.hu` originek
 engedélyezettek.
 
-## Hó-bejelentés (2026-12-27, egyelőre kikapcsolva)
+## Csapadék-bejelentés (2026-12-27, egyelőre kikapcsolva)
 
-"Nálam havazik, X cm" bejelentés. A felhasználó kérésére védetten épült, és
-egyelőre NEM látszik: a `script.js` `SNOW_REPORT_ENABLED = false`, az űrlap
-(`#snow-report`, a láblécben) csak télen és `?bejelentes=1` esetén jelenik meg.
-A bejelentéseket sehol nem mutatjuk, és a keresési választ sem befolyásolják.
+"Nálam esik" és télen "nálam havazik, X cm" bejelentés. A felhasználó kérésére
+védetten épült, és egyelőre NEM látszik: a `script.js` `SNOW_REPORT_ENABLED =
+false`; a `REPORTS_ON` csak `?bejelentes=1` esetén igaz. Ilyenkor jelenik meg a
+lábléc űrlapja (`#snow-report`; a hó-gomb és a hóvastagság `data-winter`,
+csak novembertől márciusig), és a radaron a jelölők. A keresési választ a
+bejelentések nem befolyásolják.
 
 - **Hely**: mindig a böngésző friss helymeghatározása (nem a keresett hely),
   0,05°-ra (~5 km) kerekítve a kliensen és a workerben is.
 - **Worker** (`POST /report`): csak az éles originekről, legfeljebb 1 KB, pontosan
-  `lat`, `lon`, `snowing: true`, `depth_cm` (null vagy 0-300 egész) mezőkkel;
-  IP-nként 30 percenként 1 és naponta 4, összesen napi 300 (a KV napi 1000
-  írásából a push-nak is maradjon). Az IP-t nem tárolja, csak a napi sóval
-  képzett hash-t; 7 nap után a bejelentés kiesik. Egyetlen KV kulcs
-  (`snow_reports`).
-- **Olvasás**: csak a `REPORTS_TOKEN` secrettel védett `GET /reports` (a hash
+  `kind` ("snow"/"rain"), `lat`, `lon`, `depth_cm` (hónál null vagy 0-300 egész,
+  esőnél null) mezőkkel; IP-nként 30 percenként 1 és naponta 4, összesen napi
+  300 (a KV napi 1000 írásából a push-nak is maradjon). Az IP-t nem tárolja,
+  csak a napi sóval képzett hash-t; 7 nap után a bejelentés kiesik. Egyetlen
+  KV kulcs (`snow_reports`, a név történeti). Minden bejelentéshez elmenti, mit
+  mondott ott abban a percben az Open-Meteo modell (`model`: mm/óra, hó, WMO-kód,
+  `agrees`), a rate limit UTÁN, 2,5 mp-es időkorláttal (hibánál `null`), hogy
+  a bekapcsolás előtt látszódjon, mennyire megbízhatók a bejelentések.
+- **Radar**: `GET /reports/recent` (origin-ellenőrzött, 60 mp cache) az utolsó
+  60 perc bejelentései (hely, típus, hóvastagság, kor; hash és modell nélkül).
+  A `loadRadarReports` csak a végleges fázisban kéri le (a 6. szabályt nem
+  érinti), a `radarDrawReports` a városfeliratok vetítésével rajzolja a
+  `#radar-reports` rétegre: piktogram szaggatott `--fg` keretben, hogy ne
+  keveredjen a modell akcentus színű pöttyeivel; `<title>`: "bejelentés:
+  havazik, 8 cm hó, 12 perce".
+- **Admin**: a `REPORTS_TOKEN` secrettel védett `GET /reports` (minden mező a hash
   nélkül). Bekapcsolás előtt az /az-oldalrol/ adatvédelmi szövegét is ki kell
   egészíteni.
+
+## Radar minimális magassága (2026-12-27)
+
+A `.fold` (első hajtás) korábban pontosan a nézetablak magassága volt, és a
+radar csak a válaszok után maradt helyet kapta. Télen a harmadik blokk ("és
+hol esik a hó?") miatt mobilon a radar ~100 px magasra zsugorodott. Most a
+`.fold` `min-height`-tal legalább a nézetablak, de nőhet, a radar pedig
+legalább `min(62,86cqw, 60svh)` magas (a `.loading` `container-type:
+inline-size`; 220/350 a viewBox aránya), vagyis a teljes szélességéhez
+tartozó magasság, legfeljebb a nézetablak 60 %-a.
 
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 

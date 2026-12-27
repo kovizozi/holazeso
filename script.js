@@ -131,6 +131,11 @@ function formatMm(mm) {
 // találatnak, a szövegek pedig hóról szólnak. A keresés menete, a radar és az
 // adatérkezéshez kötött felfestés változatlan, csak az "esik-e" feltétel más.
 const SNOW_MODE = window.HOLAZESO_MODE === "ho";
+// Csapadék-bejelentés (űrlap a láblécben, jelölők a radaron): egyelőre
+// kikapcsolva, csak ?bejelentes=1-gyel látszik. Bekapcsolás: true, és előtte
+// az /az-oldalrol/ adatvédelmi szövegét ki kell egészíteni.
+const SNOW_REPORT_ENABLED = false;
+const REPORTS_ON = SNOW_REPORT_ENABLED || new URLSearchParams(location.search).get("bejelentes") === "1";
 // Télen (novembertől márciusig, mint a /ho/ link) a főoldal a legközelebbi
 // csapadék után a legközelebbi havazást is megkeresi ("és hol esik a hó?"),
 // ha az előbbi nem hó volt. Sokan hóra keresve érkeznek a főoldalra.
@@ -1281,6 +1286,64 @@ function radarDrawPlaces() {
   }
 }
 
+// ---- Bejelentések a radaron (csak REPORTS_ON) ----
+// A worker /reports/recent végpontja az utolsó 60 perc bejelentéseit adja
+// (~5 km-re kerekített hely, típus, hóvastagság, kor). Csak a végleges fázisban
+// kérjük le, ezért a keresés koreográfiáját (6. szabály) nem érinti; ugyanazzal
+// a vetítéssel rajzoljuk, mint a városfeliratokat, így nagyításkor is a
+// helyükön maradnak. Hiba esetén egyszerűen nincs jelölő.
+let radarReports = [];
+
+async function loadRadarReports() {
+  if (!REPORTS_ON) return;
+  try {
+    const res = await fetch(PUSH_WORKER_URL + "/reports/recent");
+    if (!res.ok) return;
+    const list = await res.json();
+    radarReports = Array.isArray(list) ? list.filter(r =>
+      (r.kind === "snow" || r.kind === "rain") && Number.isFinite(r.lat) && Number.isFinite(r.lon)) : [];
+    radarDrawReports();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function radarDrawReports() {
+  const layer = document.getElementById("radar-reports");
+  layer.innerHTML = "";
+  if (!radarReports.length || !radarOrigin || !radarMaxRadiusKm) return;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const k = radarScaleK();
+  const reachKm = radarMaxRadiusKm * RADAR_CORNER_FACTOR;
+  for (const r of radarReports) {
+    const dist = distanceKm(radarOrigin.lat, radarOrigin.lon, r.lat, r.lon);
+    if (dist > reachKm) continue;
+    const pos = radarProject(bearingBetween(radarOrigin.lat, radarOrigin.lon, r.lat, r.lon), dist, radarMaxRadiusKm);
+    if (pos.x < 0 || pos.x > RADAR_W || pos.y < 0 || pos.y > RADAR_H) continue;
+    const g = document.createElementNS(svgNS, "g");
+    g.classList.add("radar-report");
+    g.setAttribute("transform", `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`);
+    const ring = document.createElementNS(svgNS, "circle");
+    ring.setAttribute("r", (8 / k).toFixed(2));
+    ring.classList.add("radar-report-ring");
+    g.appendChild(ring);
+    const size = 10 / k;
+    const icon = document.createElementNS(svgNS, "use");
+    icon.setAttribute("href", `#${RADAR_ICON_BY_KIND[r.kind]}`);
+    icon.setAttribute("x", (-size / 2).toFixed(2));
+    icon.setAttribute("y", (-size / 2).toFixed(2));
+    icon.setAttribute("width", size.toFixed(2));
+    icon.setAttribute("height", size.toFixed(2));
+    g.appendChild(icon);
+    const title = document.createElementNS(svgNS, "title");
+    const what = r.kind === "snow" ? "havazik" : "esik";
+    const depth = r.kind === "snow" && Number.isInteger(r.depth_cm) ? `, ${r.depth_cm} cm hó` : "";
+    title.textContent = `bejelentés: ${what}${depth}, ${r.age_min < 1 ? "most" : `${r.age_min} perce`}`;
+    g.appendChild(title);
+    layer.appendChild(g);
+  }
+}
+
 // A radar képpont-léptéke: hány képernyő-képpont jut egy viewBox-egységre.
 // Nagyobb képernyőn az SVG szövege is nagyobbra nőne (a #radar-svg max-width
 // 720 px, a viewBox 350 egység), ezért a feliratok méretét ennek reciprokával
@@ -1304,6 +1367,7 @@ if ("ResizeObserver" in window) {
   new ResizeObserver(() => {
     updateRadarScale();
     radarDrawPlaces();
+    radarDrawReports();
   }).observe(document.getElementById("radar-svg"));
 }
 
@@ -1320,6 +1384,7 @@ function radarDrawBase() {
   radarDrawBorders();
   radarDrawWaterGeo();
   radarDrawPlaces();
+  radarDrawReports();
   drawRadarImage().catch(err => console.error(err));
 }
 
@@ -1408,6 +1473,8 @@ function radarReset() {
   radarTimelineStop();
   document.getElementById("radar-tiers").innerHTML = "";
   document.getElementById("radar-places").innerHTML = "";
+  document.getElementById("radar-reports").innerHTML = "";
+  radarReports = [];
   radarBaseKey = ""; // a feliratok törlődtek, a következő radarDrawBase újrarajzol
   radarTierGroups = [];
   radarZoomResetState();
@@ -2578,6 +2645,7 @@ function revealPhase(phase, delayMs) {
         radarDrawBase();
         // A végleges kép után indul az idővonal (múlt, most, előrejelzés, körbe).
         loadRadarFrame().then(() => { if (document.getElementById("result").dataset.phase === PHASE_DONE) radarTimelineStart(); });
+        loadRadarReports();
         // A statisztika-panel is csak most, hogy a radar véglegesen betöltött:
         // megjelenik (mindig látható, nincs nyitógomb), és ekkor tölt be.
         document.getElementById("stats-panel").hidden = false;
@@ -3155,31 +3223,35 @@ function parseSharedLocationFromURL() {
   if (snowLink && !SNOW_MODE && (month >= 11 || month <= 3)) snowLink.hidden = false;
 }
 
-// Hó-bejelentés ("nálam havazik, X cm"). Egyelőre KIKAPCSOLVA: a bejelentéseket
-// a worker gyűjti (POST /report), de sehol nem mutatjuk; az űrlap csak
-// ?bejelentes=1 esetén jelenik meg (kipróbáláshoz). A hely mindig a böngésző
+// Csapadék-bejelentés ("nálam esik" / télen "nálam havazik, X cm"). Egyelőre
+// KIKAPCSOLVA (REPORTS_ON, a fájl elején): az űrlap és a radar-jelölők csak
+// ?bejelentes=1 esetén jelennek meg (kipróbáláshoz). A hely mindig a böngésző
 // friss helymeghatározása (nem a keresett hely, ami lehet egy település
 // oldala vagy beírt név), 0,05°-ra (~5 km) kerekítve; a worker is kerekít.
 // A visszaélés elleni korlátok (IP-nként 30 percenként 1, napi felső határ) a
 // workerben vannak, ld. holazeso-push-worker src/index.js.
-const SNOW_REPORT_ENABLED = false;
 {
   const form = document.getElementById("snow-report");
   const month = new Date().getMonth() + 1;
-  const forced = new URLSearchParams(location.search).get("bejelentes") === "1";
-  if (form && (SNOW_REPORT_ENABLED || forced) && (month >= 11 || month <= 3)) {
+  const winter = month >= 11 || month <= 3;
+  if (form && REPORTS_ON) {
     form.hidden = false;
+    if (winter) {
+      form.querySelectorAll("[data-winter]").forEach(el => { el.hidden = false; });
+      document.getElementById("snow-report-q").textContent = "Nálad most esik vagy havazik? Jelentsd be!";
+    }
     const status = document.getElementById("snow-report-status");
-    const send = document.getElementById("snow-report-send");
+    const buttons = form.querySelectorAll('button[type="submit"]');
     form.addEventListener("submit", async e => {
       e.preventDefault();
+      const kind = e.submitter && e.submitter.value === "snow" ? "snow" : "rain";
       const depthText = document.getElementById("snow-report-depth").value.trim();
-      const depth = depthText === "" ? null : Math.round(Number(depthText));
+      const depth = kind === "snow" && depthText !== "" ? Math.round(Number(depthText)) : null;
       if (depth !== null && !(depth >= 0 && depth <= 300)) {
         status.textContent = "A hóvastagság 0 és 300 cm között lehet.";
         return;
       }
-      send.disabled = true;
+      buttons.forEach(b => { b.disabled = true; });
       status.textContent = "helymeghatározás…";
       try {
         const pos = await detectLocation();
@@ -3187,7 +3259,7 @@ const SNOW_REPORT_ENABLED = false;
         const res = await fetch(PUSH_WORKER_URL + "/report", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lat: round(pos.lat), lon: round(pos.lon), snowing: true, depth_cm: depth }),
+          body: JSON.stringify({ kind, lat: round(pos.lat), lon: round(pos.lon), depth_cm: depth }),
         });
         status.textContent = res.ok ? "Köszönjük, rögzítettük."
           : res.status === 429 ? "Nemrég már jelentettél innen; fél óra múlva újra lehet."
@@ -3197,7 +3269,7 @@ const SNOW_REPORT_ENABLED = false;
           ? "A bejelentéshez engedélyezni kell a helymeghatározást."
           : "Nem sikerült elküldeni, próbáld újra később.";
       } finally {
-        send.disabled = false;
+        buttons.forEach(b => { b.disabled = false; });
       }
     });
   }
