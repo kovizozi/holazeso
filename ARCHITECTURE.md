@@ -214,6 +214,17 @@ a layout nem mozdul, ld. "Layout-stabilitás (CLS)"):
    csak akkor, ha nálad nem esik. Innen tágul kifelé a keresés, amíg talál,
    majd névfeloldás után kiírja a helyet, a távolságot és az irányt. Ha
    sehol nem talált, a válasz "Sehol".
+3. **"És hol esik a hó?"** (2026-12-27, csak télen, `SNOW_HUNT`: novembertől
+   márciusig, a /ho/ oldalon nem). Ha a 2. válasz nem hó, a `data-phase="snow"`
+   fázisban a 2. válasz már látszik, és a keresés a havazásig folytatódik: előbb
+   a már lekért rácspontok között (`seenPoints`), aztán a még le nem kért
+   gyűrűkkel (`nextRing`-től). Ugyanazok a gyűrűk, mint a teljes keresésé, így
+   a pontkeret legrosszabb esete nem nő; télen viszont gyakrabban megy végig
+   (havazás híján minden keresés a teljes 294 pontot kéri). A havas pontra
+   nincs finomító háló (a `refineNearest` bármilyen csapadékot választana),
+   csak névfeloldás. A `#q3-block` helye télen a keresés elejétől foglalt
+   (`resetQ3`), és a végleges fázisban `data-none`-nal tűnik el, ha nem kellett
+   (nálad esik, vagy a legközelebbi csapadék már hó), ahogy a `#q2-block`.
 
 Az első szakasz válasza szándékosan nem függ a távoli kereséstől: enélkül nem
 lehetne két szakaszra bontani, mert a "Közelben/Távolban/Sehol" típusú válasz
@@ -691,7 +702,7 @@ Egyetlen Python-generátor (csak standard könyvtár) állítja elő az aloldala
 
 - `places-hu.json`: kb. 140 magyar település (n, lat, lon, r = rang 1-3). A radar, a talajtérkép és a csatorna-térkép feliratai és a talajcellák nevei használják (`loadPlaces`).
 - `counties-hu.json`: megyehatárok (geoBoundaries, CC BY 4.0, egyszerűsítve), a nagyított csatorna-térképen pontvonal.
-- `cigand.json` (kézzel karbantartott: tények, időrend, források, `active`, `updated`) és `cigand-geo.json` (OpenStreetMap-kivonat, egyszer előállítva): a vízpanel VÉGÉN (a Tavak után, a tartalomjegyzék utolsó eleme) álló Cigánd-blokk (`buildCigand`; a bevezető `#water-cta-cigand` gombja ide görget, csak `active` esetén látszik). `active: false` esetén egy soros összefoglalóvá zsugorodik és a módszertan elé költözik. A FAQ-válaszokban a `**kiemelés**` jelölés `<strong>` lesz (`cigandRichText`, escape után; a `/cigand/` oldalon `bold_md`). A "Mekkora ez valójában?" és a "nem árvízi elárasztás" megjegyzés törölve; az időrend asztalon vízszintes (felváltva a vonal fölött/alatt), mobilon függőleges; a hírek legfeljebb 6 kártya. A negyedik, mért csempe csak akkor jelenik meg, ha a rivers-snapshotban van "Dombrád" állomás.
+- `cigand.json` (kézzel karbantartott: tények, időrend, források, `active`, `active_until`, `updated`; az `active_until` napja után a `cigandIsActive` a blokkot magától múlt idejű összefoglalóvá váltja, a "most történik" gomb eltűnik; a számok mellett "most" helyett a `facts.date_label` dátum áll, hogy később se legyenek jelen idejűek) és `cigand-geo.json` (OpenStreetMap-kivonat, egyszer előállítva): a vízpanel VÉGÉN (a Tavak után, a tartalomjegyzék utolsó eleme) álló Cigánd-blokk (`buildCigand`; a bevezető `#water-cta-cigand` gombja ide görget, csak `active` esetén látszik). `active: false` esetén egy soros összefoglalóvá zsugorodik és a módszertan elé költözik. A FAQ-válaszokban a `**kiemelés**` jelölés `<strong>` lesz (`cigandRichText`, escape után; a `/cigand/` oldalon `bold_md`). A "Mekkora ez valójában?" és a "nem árvízi elárasztás" megjegyzés törölve; az időrend asztalon vízszintes (felváltva a vonal fölött/alatt), mobilon függőleges; a hírek legfeljebb 6 kártya. A negyedik, mért csempe csak akkor jelenik meg, ha a rivers-snapshotban van "Dombrád" állomás.
   A Cigánd-térkép zsilipje a tározó DK-i csücskében áll (OSM way 851514123, a Tiszán Cigánd felett); a geo-fájl `sluice`, `inlet` (Tisza-pont) és `vapa` (a beáramlás vonala a tározón belül, a Tiszakarádi-főcsatornáig) mezői adják az animációt; a 4. lépés vonalkázása e sáv mentén nő. Az útvonalat a vízügy közlése erősíti meg (pecaverzum.hu, 2026-11-22). A `cigand.json` `faq` tömbje (q, a, kind, opcionális source) az "amit érdemes tudni" listát adja; a `kind: "nem közölt"` szaggatott körvonalú címkét kap. A "mennyi fér bele" metszet (`buildCigandSection`) séma: a magasság túlozott, a "most" víz számolt, nem mért.
 - Helyi talajszelvény (`renderSoilCoreProfile`, `#water-soil-core`): tájkép-metszet, felül a keresett hely ismert épületének sziluettje (`SOIL_LANDMARKS`: Budapest, Szeged, Debrecen, Pécs, Győr, Esztergom, Eger, Kecskemét, Sopron; név vagy 8 km-en belüli koordináta alapján), egyébként általános falusi kép; alatta a rétegek mélység-arányosan, liter/m² felirattal. A tengerszint feletti magasság az Open-Meteo talajválasz `elevation` mezőjéből jön (nincs külön hívás). Talajvizet nem rajzol (nincs adat).
 - Akcentusszín: a `style.css` `--accent` változója az EGYETLEN hely, ahol a kék hangolható; kitöltött sávok, víz, vonalkázás és jelölők használják, a szöveg, a vékony keretek és a határok `--fg` maradnak.

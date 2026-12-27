@@ -2967,7 +2967,7 @@ function lakeYearSvg(d, band, name) {
 // A negyedik, MÉRT csempe (a Tisza szintje Cigánd közelében) csak akkor
 // jelenik meg, ha a rivers-snapshotban van "Dombrád" nevű állomás - a
 // gyűjtő bővítése nélkül egyszerűen hiányzik.
-const CIGAND_URL = "/cigand.json?v=3";
+const CIGAND_URL = "/cigand.json?v=4";
 const CIGAND_GEO_URL = "/cigand-geo.json?v=2";
 const CIGAND_STEP_MS = 2000;
 const CIGAND_STEPS = [
@@ -3013,6 +3013,20 @@ function cigandTween(ms, fn, done) {
   return () => { cancelled = true; cancelAnimationFrame(raf); };
 }
 
+// Millió m³ kiírva: egész millió tizedes nélkül, különben egy tizedessel (1,5).
+const cigandMm = v => waterNum(v / 1e6, v % 1e6 ? 1 : 0);
+
+// A "most történik" állapot: az `active` jelző, de legfeljebb az `active_until`
+// napjáig (helyi idő szerint, a nap végéig). Így a lejárt esemény magától
+// múlt idejű összefoglalóvá válik, nem kell érte kézzel kommitolni.
+function cigandIsActive(data) {
+  if (!data.active) return false;
+  if (!data.active_until) return true;
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return today <= data.active_until;
+}
+
 function cigandTagHtml(kind) {
   // "nem közölt": nincs hivatalos adat, ezért szaggatott körvonalú címke.
   return `<span class="cigand-chip${kind === "nem közölt" ? " cigand-chip-unknown" : ""}">${kind}</span>`;
@@ -3020,12 +3034,12 @@ function cigandTagHtml(kind) {
 
 function cigandTilesHtml(data, rivers) {
   const f = data.facts;
-  const year = Number((data.updated || "").slice(0, 4)) || new Date().getFullYear();
   const pct = Math.round((f.volume_m3 / f.capacity_m3) * 100);
+  const first = new Intl.DateTimeFormat("hu-HU", { month: "short", day: "numeric" }).format(new Date(f.first_date + "T12:00:00"));
   const tiles = [
-    { label: "mennyi víz", value: "közel 2 milliárd liter", sub: `${waterNum(f.volume_m3 / 1e6, 0)} millió m³; a kormányfő ${waterNum(f.volume_m3 / 1e6, 0)}-${waterNum(f.volume_high_m3 / 1e6, 0)} milliót mondott`, kind: "bejelentett" },
-    { label: "mióta nem használták", value: `${year - f.built} év`, sub: `${f.built}-ban adták át`, kind: "tény" },
-    { label: "a tározó ekkora részét tölti ki", value: `kb. ${pct} %`, sub: `${waterNum(f.capacity_m3 / 1e6, 0)} millió m³ fér bele`, kind: "számolt" },
+    { label: `mennyi víz, ${f.date_label}`, value: `kb. ${cigandMm(f.volume_m3)} milliárd liter`, sub: `${cigandMm(f.volume_m3)} millió m³; ${first}: közel ${cigandMm(f.first_volume_m3)} millió m³`, kind: "bejelentett" },
+    { label: "hányadik nyitás", value: "2.", sub: `először ${first}; ${f.built}-ban adták át, addig sosem nyitották meg`, kind: "tény" },
+    { label: `a tározó ekkora részét tölti ki, ${f.date_label}`, value: `kb. ${pct} %`, sub: `${waterNum(f.capacity_m3 / 1e6, 0)} millió m³ fér bele`, kind: "számolt" },
   ];
   // A mért csempe: csak ha a gyűjtő ad Dombrád állomást (ld. a fejkommentet).
   const gauge = (rivers || []).find(s => s.name === "Dombrád");
@@ -3108,11 +3122,11 @@ function buildCigandSection(svgEl, data, narrow = false) {
     t(718, crestY - 10, "túlsó gát", `text-anchor="end"`) +
     t(480, y0 - 10, "vápa", `text-anchor="middle"`) +
     `<polyline points="480,${y0 + 14} 480,${y0 + 36}" fill="none" stroke="var(--fg)" stroke-width="0.75"></polyline>` +
-    tl(352, y0 + 52, [{ t: `most: közel ${waterNum(f.volume_m3 / 1e6, 0)} millió m³`, b: 1 }, "(bejelentett)", "egyenletesen szétterítve", `kb. ${cm} cm lenne`]) +
+    tl(352, y0 + 52, [{ t: `${f.date_label}: kb. ${cigandMm(f.volume_m3)} millió m³`, b: 1 }, "(bejelentett)", "egyenletesen szétterítve", `kb. ${cm} cm lenne`]) +
     // 2 / 94 millió m³: egyszerű sáv
     `<rect x="${barX}" y="516" width="${barW}" height="12" fill="none" stroke="var(--fg)" stroke-width="1"></rect>` +
     `<rect x="${barX}" y="516" width="${nowW.toFixed(1)}" height="12" fill="url(#cgx-water)" stroke="var(--fg)" stroke-width="1"></rect>` +
-    t(barX, 548, `${waterNum(f.volume_m3 / 1e6, 0)} a ${waterNum(f.capacity_m3 / 1e6, 0)} millió m³-ből: ${pct} %`, `style="font-weight:600"`);
+    t(barX, 548, `${cigandMm(f.volume_m3)} a ${waterNum(f.capacity_m3 / 1e6, 0)} millió m³-ből: ${pct} %`, `style="font-weight:600"`);
   if (!narrow) {
     svgEl.innerHTML = full;
     svgEl.setAttribute("viewBox", "0 0 720 572");
@@ -3144,13 +3158,13 @@ function buildCigandSection(svgEl, data, narrow = false) {
     t(X(665), (Number(Y(fullY)) - 6).toFixed(1), `tele: ${waterNum(f.mean_depth_m, 1)} m`, `text-anchor="end" style="font-weight:600"`) +
     t(X(480), Y(y0 - 12), "vápa", `text-anchor="middle"`) +
     `<polyline points="${X(480)},${Y(y0 + 12)} ${X(480)},${(Number(Y(y0)) + 30).toFixed(1)}" fill="none" stroke="var(--fg)" stroke-width="0.75"></polyline>` +
-    t(X(480), (Number(Y(y0)) + 44).toFixed(1), `most: kb. ${pct} %`, `text-anchor="middle" style="font-weight:600"`);
+    t(X(480), (Number(Y(y0)) + 44).toFixed(1), `${f.date_label}: kb. ${pct} %`, `text-anchor="middle" style="font-weight:600"`);
   const barY = Math.round(Number(Y(y0)) + 78), bx0 = 12, bw = W - 24;
   const nowWn = Math.max(2, bw * f.volume_m3 / f.capacity_m3);
   const bar =
     `<rect x="${bx0}" y="${barY}" width="${bw}" height="12" fill="none" stroke="var(--fg)" stroke-width="1"></rect>` +
     `<rect x="${bx0}" y="${barY}" width="${nowWn.toFixed(1)}" height="12" fill="url(#cgx-water)" stroke="var(--fg)" stroke-width="1"></rect>` +
-    t(bx0, barY + 32, `${waterNum(f.volume_m3 / 1e6, 0)} a ${waterNum(f.capacity_m3 / 1e6, 0)} millió m³-ből: ${pct} %`, `style="font-weight:600"`);
+    t(bx0, barY + 32, `${cigandMm(f.volume_m3)} a ${waterNum(f.capacity_m3 / 1e6, 0)} millió m³-ből: ${pct} %`, `style="font-weight:600"`);
   const VH = barY + 44;
   svgEl.setAttribute("viewBox", `0 36 ${W} ${VH - 36}`);
   svgEl.parentElement.style.setProperty("--ar", (W / (VH - 36)).toFixed(3));
@@ -3166,7 +3180,7 @@ function cigandSectionListHtml(data) {
   return row("zsilip", `${f.gate_width_m} m széles, ${waterNum(f.pillar_m, 1)} m magas pillérek; alsó nyílások a tájvíznek, nagyobb felső zsilipek árvízre (${f.flood_m3s} m³/s-ig)`, "tény") +
     row("árvédelmi gát", `átlag ${waterNum(f.dyke_height_m, 1)} m magas, összesen ${waterNum(f.dyke_km, 1)} km`, "tény") +
     row("tele", `${waterNum(f.capacity_m3 / 1e6, 0)} millió m³, átlag ${waterNum(f.mean_depth_m, 1)} m mély, kb. ${waterNum(f.area_km2, 0)} km²`, "tény") +
-    row("most", `közel ${waterNum(f.volume_m3 / 1e6, 0)} millió m³, a tározó ${pct} %-a`, "bejelentett") +
+    row(f.date_label, `kb. ${cigandMm(f.volume_m3)} millió m³, a tározó ${pct} %-a`, "bejelentett") +
     row("szétterítve", `egyenletesen kb. ${cm} cm lenne`, "számolt");
 }
 
@@ -3229,7 +3243,7 @@ function buildCigandMap(svgEl, tooltipEl, data, geo, narrow = false) {
     tisza: { title: "Tisza", text: "Ebből a folyóból engedik a vizet a tározóba." },
     bodrog: { title: "Bodrog", text: "A Bodrogköz északi-nyugati határa." },
     reservoir: { title: "Cigánd-Tiszakarádi árapasztó tározó", text: `${waterNum(data.facts.capacity_m3 / 1e6, 0)} millió m³, ${waterNum(data.facts.area_km2, 1)} km², ${data.facts.built}-ban adták át.` },
-    sluice: { title: "zsilip", text: "A be- és leeresztő műtárgy a tározó délkeleti csücskében áll, a Tiszán Cigánd felett. Nov. 21-én nyitották meg, 2008 óta először." },
+    sluice: { title: "zsilip", text: "A be- és leeresztő műtárgy a tározó délkeleti csücskében áll, a Tiszán Cigánd felett. Nov. 21-én nyitották meg, 2008 óta először, majd dec. 25-én újra." },
     tiszakaradi: { title: canalById.tiszakaradi.n, text: "A bodrogközi csatornahálózat része." },
     ricsei: { title: canalById.ricsei.n, text: "A bodrogközi csatornahálózat része." },
     felsoberecki: { title: canalById.felsoberecki.n, text: "Kapcsolódó bodrogközi intézkedés: közel 12 km, kiszáradt, gravitációs utánpótlást kap (MTI, nov. 23.). Nem állítjuk, hogy cigándi víz." },
@@ -3519,8 +3533,9 @@ async function buildCigand(soil, rivers) {
   const cta = document.getElementById("water-cta-cigand");
   try {
     const { data, geo } = await loadCigand();
-    document.getElementById("cigand-tag").textContent = data.active ? data.label : "";
-    document.getElementById("cigand-tag").hidden = !data.active;
+    const active = cigandIsActive(data);
+    document.getElementById("cigand-tag").textContent = active ? data.label : "";
+    document.getElementById("cigand-tag").hidden = !active;
     document.getElementById("cigand-title").textContent = data.title;
     document.getElementById("cigand-lead").textContent = data.lead;
     document.getElementById("cigand-tiles").innerHTML = cigandTilesHtml(data, rivers && rivers.stations);
@@ -3536,7 +3551,7 @@ async function buildCigand(soil, rivers) {
     const body = document.getElementById("cigand-body");
     const summary = document.getElementById("cigand-summary");
     const expand = document.getElementById("cigand-expand");
-    if (!data.active) {
+    if (!active) {
       const anchor = document.getElementById("water-methodology");
       anchor.parentNode.insertBefore(section, anchor);
       document.getElementById("cigand-summary-text").textContent = data.summary;
@@ -3557,7 +3572,7 @@ async function buildCigand(soil, rivers) {
     section.hidden = false;
     tocLink.hidden = false;
     // A bevezető gombja csak aktív eseménynél jelenik meg.
-    cta.hidden = !data.active;
+    cta.hidden = !active;
   } catch (err) {
     console.error(err);
     section.hidden = true;

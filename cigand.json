@@ -1,14 +1,13 @@
 {
   "active": true,
-  "updated": "2026-11-24",
-  "title": "Mi történt Cigándnál?",
-  "label": "most történik · 2026. nov. 21.",
-  "lead": "November 21-én megnyitották a cigándi tározó zsilipjeit, 2008 óta először. Nem árvíz miatt: a megáradt Tisza vizéből közel 2 milliárd litert engednek a kiszáradt Bodrogközbe.",
-  "summary": "Cigánd, 2026. nov. 21.: 2008 óta először nyitották meg a tározó zsilipjeit, közel 2 milliárd liter Tisza-víz kerül a Bodrogközbe.",
+  "updated": "2026-12-27",
+  "title": "Mit tudunk a cigándi zsilipnyitásokról?",
+  "label": "most történik · 2026. dec. 25–30.",
+  "lead": "2026. december 25-én másodszor is megnyitották a cigándi tározó zsilipjeit: a bejelentés szerint december 30-ig kb. 1,5 millió m³ (1,5 milliárd liter) Tisza-vizet juttatnak a Bodrogközbe. Először november 21-én nyitották meg, 2008 óta először, akkor közel 2 millió m³ ment be. Nem árvíz miatt: a cél a kiszáradt táj vízkészletének pótlása.",
+  "summary": "Cigánd: 2026. nov. 21-én, 2008 óta először, majd dec. 25-én újra megnyitották a tározó zsilipjeit; a bejelentések szerint közel 2, majd kb. 1,5 millió m³ Tisza-víz került a Bodrogközbe.",
   "facts": {
-    "date": "2026-11-21",
-    "volume_m3": 2000000,
-    "volume_high_m3": 3000000,
+    "date": "2026-12-25",
+    "volume_m3": 1500000,
     "capacity_m3": 94000000,
     "area_km2": 24.7,
     "built": 2008,
@@ -17,7 +16,11 @@
     "dyke_km": 23.8,
     "gate_width_m": 43,
     "pillar_m": 9.3,
-    "flood_m3s": 430
+    "flood_m3s": 430,
+    "date_label": "dec. 25–30.",
+    "first_date": "2026-11-21",
+    "first_volume_m3": 2000000,
+    "first_volume_high_m3": 3000000
   },
   "timeline": [
     {
@@ -55,9 +58,30 @@
         "name": "Pénzcentrum (MTI)",
         "url": "https://www.penzcentrum.hu/hellovidek/20261123/tobb-mint-egy-metert-emelkedett-a-vizszint-egy-het-alatt-visszater-az-elet-a-hazai-folyovolgybe-1209518"
       }
+    },
+    {
+      "date": "2026. dec. 25.",
+      "text": "A Tisza újbóli emelkedése miatt karácsonykor ismét megnyitották a zsilipet. A bejelentés szerint december 30-ig marad nyitva, és kb. 1,5 millió m³ víz kerül a tájba, a jövő évi aszály enyhítésére.",
+      "kind": "bejelentett",
+      "source": {
+        "name": "telex.hu",
+        "url": "https://telex.hu/belfold/2026/12/25/gajdos-laszlo-cigandi-tarozo-megnyitottak"
+      }
     }
   ],
   "sources": [
+    {
+      "name": "telex.hu, dec. 25.",
+      "url": "https://telex.hu/belfold/2026/12/25/gajdos-laszlo-cigandi-tarozo-megnyitottak"
+    },
+    {
+      "name": "Index, dec. 25.",
+      "url": "https://index.hu/belfold/2026/12/25/gajdos-laszlo-tisza-vizszint-zsilipnyitas-cigand/"
+    },
+    {
+      "name": "Agrárszektor, dec. 26.",
+      "url": "https://www.agrarszektor.hu/fenntarthatosag/20261226/akcioba-lepett-a-vizugy-ujra-megnyitottak-a-nagy-viztarozo-zsilipjeit-66544"
+    },
     {
       "name": "Agrárszektor, nov. 22.",
       "url": "https://www.agrarszektor.hu/noveny/20261122/ilyen-meg-nem-volt-magyarorszagon-2-millio-kobmeter-vizet-engedtek-ki-a-tajba-65849"
@@ -108,8 +132,8 @@
       "kind": "nem közölt"
     },
     {
-      "q": "miért csak 2 millió köbméter?",
-      "a": "Mert a víz **szivattyú nélkül, magától folyik** be, amíg a Tisza elég magasan áll. A mennyiség attól függ, meddig tart a magas vízállás; a 2 millió előzetes becslés. A cél a vápa és a csatornák feltöltése, nem a teljes, 94 millió köbméteres tározóé: azt árvízi vészhelyzetre tartják fenn.",
+      "q": "miért csak néhány millió köbméter?",
+      "a": "Mert a víz **szivattyú nélkül, magától folyik** be, amíg a Tisza elég magasan áll. A mennyiség attól függ, meddig tart a magas vízállás; a novemberi 2 és a decemberi 1,5 millió is előzetes becslés. A cél a vápa és a csatornák feltöltése, nem a teljes, 94 millió köbméteres tározóé: azt árvízi vészhelyzetre tartják fenn.",
       "kind": "bejelentett",
       "source": {
         "name": "hajdupress.hu",
@@ -126,9 +150,14 @@
       }
     },
     {
-      "q": "mi kell ahhoz, hogy ez megismétlődjön?",
-      "a": "**Elég magas Tisza** (a pontos küszöbszintet nem közölték), működő csatornák és zsilipek a tározón belül, és döntés a vízügytől. A kormány 2027-re 49-ről 221 milliárd forintra emelné az uniós vízügyi és környezetvédelmi fejlesztések keretét.",
-      "kind": "bejelentett"
+      "q": "miért nyitották meg újra?",
+      "a": "**Mert a Tisza ismét megemelkedett.** Karácsonykor újra annyi víz volt a folyóban, hogy érdemes volt a tájba vezetni; a vízügy december 30-ig tartja nyitva a zsilipet. A kimondott cél ugyanaz, mint novemberben: a térség vízkészletének növelése és a jövő évi aszály enyhítése.",
+      "kind": "bejelentett",
+      "source": {
+        "name": "Index, dec. 25.",
+        "url": "https://index.hu/belfold/2026/12/25/gajdos-laszlo-tisza-vizszint-zsilipnyitas-cigand/"
+      }
     }
-  ]
+  ],
+  "active_until": "2026-12-30"
 }

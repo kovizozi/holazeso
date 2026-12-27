@@ -131,6 +131,13 @@ function formatMm(mm) {
 // találatnak, a szövegek pedig hóról szólnak. A keresés menete, a radar és az
 // adatérkezéshez kötött felfestés változatlan, csak az "esik-e" feltétel más.
 const SNOW_MODE = window.HOLAZESO_MODE === "ho";
+// Télen (novembertől márciusig, mint a /ho/ link) a főoldal a legközelebbi
+// csapadék után a legközelebbi havazást is megkeresi ("és hol esik a hó?"),
+// ha az előbbi nem hó volt. Sokan hóra keresve érkeznek a főoldalra.
+const SNOW_HUNT = !SNOW_MODE && (() => {
+  const month = new Date().getMonth() + 1;
+  return month >= 11 || month <= 3;
+})();
 const FREEZING_RAIN_CODES = [56, 57, 66, 67]; // WMO: ónos szitálás, ónos eső
 const SNOW_CODES = [71, 73, 75, 77, 85, 86]; // WMO: hó, hószemcse, hózáporok
 
@@ -1718,6 +1725,10 @@ async function run(userLoc, { silent = false } = {}) {
     if (superseded()) return;
     const firstRain = rainHits(firstGrid, firstGridForecasts);
     let raining = sortRaining(firstGrid, firstGridForecasts);
+    // Az eddig lekért összes rácspont: a hókeresés (3. fázis) előbb ezek között
+    // néz havat, és csak utána kér le újabb gyűrűket.
+    const seenPoints = [...firstGrid];
+    const seenForecasts = [...firstGridForecasts];
 
     // A helynév-lekérést már a felfestés ALATT elindítjuk. Enélkül a radar a
     // kész kép fölött pörögne tovább, amíg a geokódoló válaszol: a pontok
@@ -1745,6 +1756,7 @@ async function run(userLoc, { silent = false } = {}) {
       lines.push(outlook || (duration === null ? null : duration <= 0 ? "hamarosan eláll" : `még kb. ${duration} óráig tart`));
       setHero(SNOW_MODE ? "Havazik" : nowHeroText(kind), lines);
       hideQ2();
+      hideQ3();
       return;
     }
     // "Hamarosan" korábban ÖNÁLLÓ válaszként, saját időablak és a
@@ -1798,13 +1810,17 @@ async function run(userLoc, { silent = false } = {}) {
     if (superseded()) return;
 
     // === 2. FÁZIS: de hol esik pontosan? ===
-    for (let i = 1; i < SEARCH_RINGS.length && raining.length === 0; i++) {
-      const batch = SEARCH_RINGS[i];
+    // A ciklus után nextRing az első még le nem kért gyűrű (a hókeresés innen folytatja).
+    let nextRing = 1;
+    for (; nextRing < SEARCH_RINGS.length && raining.length === 0; nextRing++) {
+      const batch = SEARCH_RINGS[nextRing];
       const maxRadius = batch[batch.length - 1][0];
       const grid = generateSearchGrid(userLoc, batch);
       radarAddTier(grid, maxRadius, userLoc);
       const forecasts = await fetchPrecipitation(grid);
       if (superseded()) return;
+      seenPoints.push(...grid);
+      seenForecasts.push(...forecasts);
       const rainByIndex = rainHits(grid, forecasts);
       raining = sortRaining(grid, forecasts);
       if (raining.length > 0) lookup = startLookup(userLoc, raining[0]);
@@ -1812,6 +1828,7 @@ async function run(userLoc, { silent = false } = {}) {
       if (superseded()) return;
     }
 
+    let q2Kind = null; // a 2. válaszban kiírt csapadék típusa
     if (raining.length > 0) {
       const { refined, place } = await lookup;
       if (superseded()) return;
@@ -1823,10 +1840,45 @@ async function run(userLoc, { silent = false } = {}) {
         if (superseded()) return;
       }
       showNearestRain(refined.nearest, place, userLoc);
+      q2Kind = refined.nearest.kind;
     } else {
       const maxKm = SEARCH_RINGS[SEARCH_RINGS.length - 1].at(-1)[0];
       setQ2Answer(`<p class="place-line">Sehol</p>
         <p class="context">${maxKm} km-en belül sem találtunk ${SNOW_MODE ? "havazást" : "esőt"}</p>`);
+    }
+
+    // === 3. FÁZIS (télen): és hol esik a hó? ===
+    // Ha a legközelebbi csapadék már hó, a 2. válasz ezt mondja ki, nincs mit
+    // keresni. Különben előbb a már lekért pontok között nézünk havat; ha ott
+    // nincs, a még le nem kért gyűrűkkel folytatjuk (ugyanazok, mint a teljes
+    // keresésé, így a lekérdezési keret legrosszabb esete sem nő).
+    const snowHits = (points, forecasts) => sortRaining(points, forecasts).filter(h => h.kind === "snow");
+    if (!SNOW_HUNT || q2Kind === "snow") {
+      hideQ3();
+    } else {
+      if (!silent) await revealPhase(PHASE_SNOW, REVEAL_DELAY_MS);
+      if (superseded()) return;
+      let snow = snowHits(seenPoints, seenForecasts);
+      for (; nextRing < SEARCH_RINGS.length && snow.length === 0; nextRing++) {
+        const batch = SEARCH_RINGS[nextRing];
+        const maxRadius = batch[batch.length - 1][0];
+        const grid = generateSearchGrid(userLoc, batch);
+        radarAddTier(grid, maxRadius, userLoc);
+        const forecasts = await fetchPrecipitation(grid);
+        if (superseded()) return;
+        await radarRevealTier(rainHits(grid, forecasts), { instant: silent });
+        if (superseded()) return;
+        snow = snowHits(grid, forecasts);
+      }
+      if (snow.length > 0) {
+        const place = await findNearbyName(snow[0]);
+        if (superseded()) return;
+        setQ3Answer(nearestPlaceHtml(snow[0], place, userLoc));
+      } else {
+        const maxKm = SEARCH_RINGS[SEARCH_RINGS.length - 1].at(-1)[0];
+        setQ3Answer(`<p class="place-line">Sehol</p>
+        <p class="context">${maxKm} km-en belül sem találtunk havazást</p>`);
+      }
     }
   } catch (err) {
     console.error(err);
@@ -1836,6 +1888,7 @@ async function run(userLoc, { silent = false } = {}) {
     if (!silent && !superseded()) {
       setHero("Hiba", "Nem sikerült lekérni az adatokat. Próbáld újra kicsit később.");
       hideQ2();
+      hideQ3();
     }
   } finally {
     if (!superseded()) {
@@ -1877,6 +1930,15 @@ function startLookup(userLoc, hit) {
 }
 
 function showNearestRain(nearest, place, userLoc) {
+  // A kérdés a VÉGLEGES találat típusához igazodik (a távolabbi körökben
+  // talált, vagy a finomítás után közelebbi pont típusa eltérhetett az elsőtől).
+  document.getElementById("q2-question").textContent = whereQuestion(nearest.kind);
+  setQ2Answer(nearestPlaceHtml(nearest, place, userLoc));
+}
+
+// A "hol esik pontosan?" típusú válasz: helynév, távolság és irány, erősség.
+// A 2. (legközelebbi csapadék) és a 3. (legközelebbi havazás) válasz közös.
+function nearestPlaceHtml(nearest, place, userLoc) {
   // A kiírt kártya a MEGNEVEZETT helyről szól, ezért annak saját
   // koordinátáihoz kell számolni a távolságot/irányt - a névadó
   // pont a keresés során eltolódhatott az esős ponttól, így a kettő nem
@@ -1894,9 +1956,6 @@ function showNearestRain(nearest, place, userLoc) {
     : nearest.bearing;
 
   const direction = compassLabel(displayBearing);
-  // A kérdés a VÉGLEGES találat típusához igazodik (a távolabbi körökben
-  // talált, vagy a finomítás után közelebbi pont típusa eltérhetett az elsőtől).
-  document.getElementById("q2-question").textContent = whereQuestion(nearest.kind);
   // Az erősség a megtalált esős PONTRA vonatkozik, nem a névadó településre:
   // a kettő eltérhet, ha a legközelebbi esős pontnak nem volt neve.
   const band = typeof nearest.mm === "number" ? intensityBand(nearest.mm) : null;
@@ -1905,12 +1964,10 @@ function showNearestRain(nearest, place, userLoc) {
   const intensity = band
     ? `<p class="context">${lead ? `${lead}${mmText}` : `${band.adv} esik, ${formatMm(nearest.mm)} mm/óra`}</p>`
     : "";
-  setQ2Answer(
-    `<p class="place-line">${placeLabel}</p>
+  return `<p class="place-line">${placeLabel}</p>
      <p class="context">${Math.round(displayDistance)} km innen
      <span class="direction-arrow" style="transform: rotate(${displayBearing}deg)" title="${direction} irányban" aria-label="${direction} irányban">↑</span></p>
-     ${intensity}`
-  );
+     ${intensity}`;
 }
 
 // A context egy string vagy stringek tömbje lehet: a "Most esik" állapotnál
@@ -1943,6 +2000,27 @@ function setQ2Answer(html) {
 function hideQ2() {
   document.getElementById("q2-block").dataset.none = "1";
   document.getElementById("q2-answer").innerHTML = "";
+}
+
+function setQ3Answer(html) {
+  delete document.getElementById("q3-block").dataset.none;
+  document.getElementById("q3-answer").innerHTML = html;
+}
+
+// Ugyanúgy, mint a hideQ2: a helye a végleges fázisig foglalt marad.
+function hideQ3() {
+  document.getElementById("q3-block").dataset.none = "1";
+  document.getElementById("q3-answer").innerHTML = "";
+}
+
+// Keresés elején: télen a 3. blokk helye a keresés elejétől foglalt (CLS),
+// különben a blokk egyáltalán nincs a layoutban.
+function resetQ3() {
+  const block = document.getElementById("q3-block");
+  block.hidden = !SNOW_HUNT;
+  delete block.dataset.none;
+  document.getElementById("q3-question").textContent = "és hol esik a hó?";
+  document.getElementById("q3-answer").innerHTML = "";
 }
 
 // ---- "Részletek és statisztika" panel ----
@@ -2420,6 +2498,7 @@ document.addEventListener("visibilitychange", () => {
 // párhuzamosan futott, tehát a radar nem pörög üresen a kész kép fölött.
 const PHASE_LOCAL = "local";
 const PHASE_WHERE = "where";
+const PHASE_SNOW = "snow";
 const PHASE_DONE = "done";
 const REVEAL_DELAY_MS = 1200;
 const REVEAL_SLIDE_MS = 800;
@@ -2454,6 +2533,7 @@ function beginSearchUI() {
   radarTimelineStop();
   const loading = document.getElementById("loading");
   document.getElementById("result").dataset.phase = PHASE_LOCAL;
+  resetQ3();
   document.getElementById("loading-text").textContent = "töltés…";
   loading.classList.remove("settled", "locating");
   loading.hidden = false;
@@ -2940,12 +3020,12 @@ document.getElementById("location-picker").addEventListener("keydown", (e) => {
 // megjelenik (a helyfoglaló vázzal), a kód viszont csak később jön.
 // ============================================================================
 
-const WATER_JS_URL = "/water.js?v=21";
+const WATER_JS_URL = "/water.js?v=22";
 // A generált oldalakon (/eso/<slug>/, /ho/) a panel markupja nincs a HTML-ben
 // (üres #water-panel[data-fragment]): a generátor egyszer, ebbe a fájlba írja
 // az index.html sablonból. A főoldalon inline marad. A ?v= együtt emelendő a
 // fragment tartalmának változásakor (CLAUDE.md 3. szabály).
-const WATER_PANEL_URL = "/water-panel.html?v=8";
+const WATER_PANEL_URL = "/water-panel.html?v=9";
 let waterFragmentLoading = null;
 let waterJsLoading = null;
 let waterPendingPoint = null;

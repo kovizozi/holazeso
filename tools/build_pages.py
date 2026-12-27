@@ -1228,12 +1228,12 @@ CIGAND_FIGURES = """    <div id="cigand-figures">
     <ol class="cigand-steps" id="cigand-steps" hidden></ol>
     <h2>Mennyi fér bele, és mennyi van benne?</h2>
     <figure class="water-figure fig-medium cigand-figure" style="--ar: 1.259">
-      <svg id="cigand-section-svg" viewBox="0 0 720 572" preserveAspectRatio="xMidYMid meet" role="img" aria-label="a cigándi tározó vázlatos függőleges metszete: a Tisza, az árvédelmi gát, a zsilip, a tározó feneke a vápával; teli állapotban 94 millió köbméter, most közel 2 millió"></svg>
+      <svg id="cigand-section-svg" viewBox="0 0 720 572" preserveAspectRatio="xMidYMid meet" role="img" aria-label="a cigándi tározó vázlatos függőleges metszete: a Tisza, az árvédelmi gát, a zsilip, a tározó feneke a vápával; teli állapotban 94 millió köbméter, a decemberi nyitáskor kb. 1,5 millió"></svg>
       <figcaption>A magasság erősen túlozva; nem mért vízszint, a bejelentett mennyiségből számolva. <span class="cigand-chip">számolt</span></figcaption>
     </figure>
     <dl class="cigand-xs-list" id="cigand-xs-list" hidden></dl>
     </div>"""
-CIGAND_PAGE_JS = "/cigand-page.js?v=8"
+CIGAND_PAGE_JS = "/cigand-page.js?v=9"
 
 
 def bold_md(text):
@@ -1252,8 +1252,9 @@ def build_cigand_page(ctx):
         f"{mm(f['capacity_m3'])} millió m³ víz fér bele, átlagos mélysége {num_hu(f['mean_depth_m'])} m.",
         f"A gátja {num_hu(f['dyke_km'])} km hosszú és {num_hu(f['dyke_height_m'])} m magas; "
         f"a zsilip {f['gate_width_m']} m széles.",
-        f"Most kb. {mm(f['volume_m3'])} millió m³ vizet engednek be (a miniszterelnök {mm(f['volume_m3'])}-"
-        f"{mm(f['volume_high_m3'])} milliót mondott), ez a kapacitásnak töredéke.",
+        f"2026. november 21-én közel {mm(f['first_volume_m3'])} millió m³ vizet engedtek be (a miniszterelnök "
+        f"{mm(f['first_volume_m3'])}-{mm(f['first_volume_high_m3'])} milliót mondott), {f['date_label']} "
+        f"a bejelentés szerint kb. {mm(f['volume_m3'])} millió m³-t; mindkettő a kapacitásnak töredéke.",
     ]
     ex = lambda src: (f' (<a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["name"])}</a>)'
                       if src else "")
@@ -1297,9 +1298,9 @@ def build_cigand_page(ctx):
     parts += ['    <h2>Források</h2>', f'    <p class="doc-note">{src}</p>',
               '    <p class="doc-more"><a href="/vizallas/tisza/">Tisza vízállás ma</a> · '
               '<a href="/vizallas/">Vízállás</a></p>']
-    desc = ("Cigánd: 2008 óta először nyitották meg a tározó zsilipjeit, közel 2 milliárd liter Tisza-víz "
-            "kerül a Bodrogközbe. Tények, időrend és friss hírek.")
-    return [doc_page(ctx, path="/cigand/", title=f"Mi történt Cigándnál? A tározó zsilipnyitása | {SITE_NAME}",
+    desc = ("Cigánd: 2026. november 21-én, 2008 óta először, majd december 25-én újra megnyitották a tározó "
+            "zsilipjeit, a Tisza vizét a Bodrogközbe vezetik. Tények, időrend és friss hírek.")
+    return [doc_page(ctx, path="/cigand/", title=f"Mi történt Cigándnál? A tározó zsilipnyitásai | {SITE_NAME}",
                      description=desc, h1=cg["title"], body_html="\n".join(parts),
                      extra_scripts=f'  <script src="{CIGAND_PAGE_JS}"></script>\n')]
 
