@@ -25,10 +25,14 @@ Kimenet:
   data/vizhiany-korzetek.json        a körzetek egyszerűsített határa (csak ha
                                      hiányzik, vagy --refresh-geometry)
 
-A vizugy.hu szerverei hiányos tanúsítványláncot küldenek (a köztes e-Szigno
-tanúsítvány nélkül). A hiányzó köztest a tools/certs/ mappából adjuk a
-rendszer gyökértanúsítványai MELLÉ, így a lánc teljesen ellenőrzött marad;
-az ellenőrzést kikapcsolni tilos.
+A vizugy.hu szerverei hiányos tanúsítványláncot küldenek. A lánc
+(e-Szigno RSA OV TLS CA 2026 -> e-Szigno RSA TLS Root CA 2025, a Microsec
+e-Szigno Root CA 2009 keresztaláírásával -> Microsec e-Szigno Root CA 2009, ez
+a Mozilla-listán is rajta van) a tools/certs/e-szigno-chain.pem-ben van, a
+rendszer gyökértanúsítványai MELLÉ töltve. A teljes, gyökérig ellenőrzött
+lánc kell: a Python 3.13+ a köztest már végpontnak is elfogadná
+(VERIFY_X509_PARTIAL_CHAIN), a GitHub-futó régebbi Pythonja nem, ezért
+csak a köztessel ott elhasalt. Az ellenőrzést kikapcsolni tilos.
 
 Használat (a repó gyökeréből):
   python3 tools/fetch_groundwater.py
@@ -50,7 +54,7 @@ import zoneinfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CA_EXTRA = ROOT / "tools" / "certs" / "e-szigno-ovtlsca2026.pem"
+CA_EXTRA = ROOT / "tools" / "certs" / "e-szigno-chain.pem"
 BASE = "https://terkeptar.vizugy.hu/server/rest/services"
 WELLS_LAYER = "Vizugy_hu_old/Talajvizkutak/MapServer/0"
 STORAGE_LAYER = "Vizugy_hu_old/Talajvizkeszlet/MapServer/3"
