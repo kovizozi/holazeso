@@ -1233,7 +1233,7 @@ CIGAND_FIGURES = """    <div id="cigand-figures">
     </figure>
     <dl class="cigand-xs-list" id="cigand-xs-list" hidden></dl>
     </div>"""
-CIGAND_PAGE_JS = "/cigand-page.js?v=9"
+CIGAND_PAGE_JS = "/cigand-page.js?v=10"
 
 
 def bold_md(text):
@@ -1317,6 +1317,8 @@ def build_about_page(ctx):
          "az éghajlati hőtérképek napi mérései 1901-től (átlagolva, simítva)"),
         (ext("https://www.hydroinfo.hu/", "hydroinfo.hu") + " (Országos Vízügyi Főigazgatóság)",
          "vízállás és előrejelzés"),
+        (ext("https://vizhiany.vizugy.hu/", "vízügy, OVF és a vízügyi igazgatóságok"),
+         "talajvízkutak vízszintje, sekély talajvíz-készlet, vízhiány-körzetek (előzetes, ellenőrizetlen mérések)"),
         (ext("https://wasser.bgld.gv.at/", "wasser.bgld.gv.at") + " (Burgenland)",
          "a Fertő vízállása 1965 és 2001 között"),
         ("10/1997. (V. 28.) KHVM rendelet", "a vízállás-oldalak készültségi szintjei"),

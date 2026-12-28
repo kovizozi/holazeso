@@ -4087,3 +4087,27 @@ body.vz-embed {
 }
 
 #radar-svg[data-tl="fc"] .radar-tl-label { fill: var(--accent-ink); }
+
+/* Talajvíz-szakasz (water.js buildGroundwater): a legközelebbi kutak keretes
+   táblázata; a jobb oldali szöveg hosszabb, ezért törhet. */
+.water-gw-local li {
+  display: block;
+}
+
+.water-gw-local li span {
+  display: block;
+}
+
+.water-gw-local li span:last-child {
+  color: var(--muted);
+}
+
+.water-gw-source {
+  margin-top: var(--sp-3);
+  color: var(--muted);
+}
+
+.water-gw-source a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+}

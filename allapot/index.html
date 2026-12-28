@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Állapot · hol az eső?</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Üzemeltetői dashboard: minden adatforrás és automatika állapota. Az adat
+     a push-worker GET /status végpontjából jön (holazeso-push-worker
+     src/health.js), percenként újratöltve. Nem része a webhely navigációjának
+     és a sitemapnek, a keresők nem indexelik. Önálló oldal, saját
+     stílusokkal, ezért nincs ?v= cache-bust függősége. -->
+<style>
+  :root {
+    --bg: #ffffff; --fg: #111111; --muted: #6b6b6b; --surface: #f3f3f3; --border: #dddddd;
+    --accent: #027cff; --accent-ink: #0263cc;
+    --sp-1: 8px; --sp-2: 13px; --sp-3: 21px; --sp-4: 34px; --sp-5: 55px;
+    --radius-card: 12px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111111; --fg: #f2f2f2; --muted: #9a9a9a; --surface: #1c1c1c; --border: #333333;
+      --accent-ink: #027cff; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: var(--sp-4) 16px var(--sp-5); }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--sp-1); }
+  .lead { color: var(--muted); margin: 0 0 var(--sp-3); }
+  .overall {
+    border-radius: var(--radius-card); padding: var(--sp-3); margin-bottom: var(--sp-4);
+    background: var(--surface); border: 2px solid var(--border);
+  }
+  .overall.bad { border-color: var(--fg); }
+  .overall.good { border-color: var(--accent); }
+  .overall strong { display: block; font-size: 22px; line-height: 1.3; }
+  .overall span { color: var(--muted); font-size: 14px; }
+  h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: var(--sp-4) 0 var(--sp-1); text-transform: lowercase; }
+  ul { list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--accent); border-radius: var(--radius-card); overflow: hidden; }
+  li { display: grid; grid-template-columns: 76px 1fr; gap: 2px var(--sp-2); padding: var(--sp-2) var(--sp-3); align-items: baseline; }
+  li + li { border-top: 1px solid var(--border); }
+  .mark {
+    grid-row: span 2; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 2px var(--sp-1);
+    border: 1.5px solid var(--fg); text-align: center;
+  }
+  .mark.ok { border-color: var(--accent); color: var(--fg); }
+  .mark.bad { background: var(--fg); color: var(--bg); }
+  .mark.unknown { border-color: var(--border); color: var(--muted); font-weight: 400; }
+  .name { font-weight: 600; }
+  .detail { color: var(--muted); font-size: 14px; }
+  .detail a { color: inherit; text-decoration-color: var(--accent); }
+  .foot { margin-top: var(--sp-4); color: var(--muted); font-size: 14px; }
+  .foot a { color: inherit; text-decoration-color: var(--accent); }
+  button {
+    font: inherit; font-size: 14px; padding: var(--sp-1) var(--sp-2); border-radius: 8px;
+    border: 1.5px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Állapot</h1>
+  <p class="lead">Minden adatforrás és automatika egy helyen. Percenként frissül; ha valami elromlik, Telegram-üzenet is megy.</p>
+  <div id="overall" class="overall" aria-live="polite"><strong>töltés…</strong><span></span></div>
+  <div id="groups"></div>
+  <p class="foot">
+    <button id="reload" type="button">frissítés most</button>
+    &nbsp;<a href="https://github.com/kovizozi/holazeso/actions" target="_blank" rel="noopener">GitHub Actions</a>
+    · <a href="/">vissza a főoldalra</a>
+  </p>
+</main>
+<script>
+(() => {
+  const STATUS_URL = "https://holazeso-push-worker.kovizozi.workers.dev/status";
+  const GROUPS = [["oldal", "weboldal"], ["adat", "adatok"], ["automatika", "automatikák"]];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const time = iso => new Date(iso).toLocaleString("hu-HU", { timeZone: "Europe/Budapest", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const overall = document.getElementById("overall");
+  const groups = document.getElementById("groups");
+
+  function render(r) {
+    overall.className = "overall " + (r.ok ? "good" : "bad");
+    overall.innerHTML = `<strong>${r.ok ? "Minden rendben" : `${r.failing.length} hiba`}</strong>` +
+      `<span>ellenőrizve: ${esc(time(r.checked_at))}</span>`;
+    groups.innerHTML = GROUPS.map(([key, title]) => {
+      const items = r.checks.filter(c => c.group === key);
+      if (!items.length) return "";
+      return `<h2>${title}</h2><ul>` + items.map(c => {
+        const cls = c.ok === true ? "ok" : c.ok === false ? "bad" : "unknown";
+        const label = c.ok === true ? "rendben" : c.ok === false ? "HIBA" : (c.info ? "infó" : "?");
+        const detail = esc(c.detail) + (c.link ? ` · <a href="${esc(c.link)}" target="_blank" rel="noopener">megnyitás</a>` : "");
+        return `<li><span class="mark ${cls}">${label}</span><span class="name">${esc(c.name)}</span><span class="detail">${detail}</span></li>`;
+      }).join("") + "</ul>";
+    }).join("");
+    document.title = (r.ok ? "" : `(${r.failing.length}) `) + "Állapot · hol az eső?";
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(STATUS_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      render(await res.json());
+    } catch (err) {
+      overall.className = "overall bad";
+      overall.innerHTML = `<strong>Az állapotfigyelő nem válaszol</strong><span>${esc(err.message)}: maga a worker lehet leállva, vagy még nincs deployolva.</span>`;
+    }
+  }
+  document.getElementById("reload").addEventListener("click", load);
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

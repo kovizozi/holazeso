@@ -3583,6 +3583,327 @@ async function buildCigand(soil, rivers) {
 
 // ---- Fő összerakó: lekéri a három snapshotot, feltölti a szekciókat ----
 
+// ---- Talajvíz (a vízügy kútjai és sekély talajvíz-készlete) ----
+//
+// Adat: /data/talajviz.json, naponta a groundwater.yml Action tölti le a
+// terkeptar.vizugy.hu nyilvános térképszerveréről (tools/fetch_groundwater.py).
+// A kutaknál a level_cm a víz mélysége a terep alatt (nagyobb = mélyebben), a
+// dev_cm a múlt heti átlag eltérése a 30 éves havi átlagtól (negatív = a víz
+// mélyebben van, mint ilyenkor szokott). A forrás előzetes, ellenőrizetlen
+// mérés, ezt a szakasz alján jelezzük. A körzethatárok (vízhiány-fokozat, felső
+// talajréteg) a /data/vizhiany-korzetek.json-ból jönnek, csak a saját hely
+// körzetének megtalálásához.
+const GROUNDWATER_URL = "/data/talajviz.json";
+const GW_DISTRICTS_URL = "/data/vizhiany-korzetek.json";
+const GW_FRESH_DAYS = 14;      // ennél régebbi kútmérést nem mutatunk
+const GW_NEAR_KM = 40;         // a "legközelebbi kutak" listájának sugara
+const GW_USUAL_CM = 20;        // ennyin belül "nagyjából a szokásos"
+const GW_MONTHS_IN = ["januárban", "februárban", "márciusban", "áprilisban", "májusban", "júniusban",
+  "júliusban", "augusztusban", "szeptemberben", "októberben", "novemberben", "decemberben"];
+let groundwaterLoading = null;
+let gwDistrictsLoading = null;
+
+function gwEsc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function loadGroundwater() {
+  if (!groundwaterLoading) {
+    groundwaterLoading = fetch(GROUNDWATER_URL).then(r => {
+      if (!r.ok) throw new Error(`talajviz: HTTP ${r.status}`);
+      return r.json();
+    }).catch(err => { groundwaterLoading = null; throw err; });
+  }
+  return groundwaterLoading;
+}
+
+function loadGwDistricts() {
+  if (!gwDistrictsLoading) {
+    gwDistrictsLoading = fetch(GW_DISTRICTS_URL).then(r => {
+      if (!r.ok) throw new Error(`korzetek: HTTP ${r.status}`);
+      return r.json();
+    }).catch(err => { gwDistrictsLoading = null; throw err; });
+  }
+  return gwDistrictsLoading;
+}
+
+function gwDateLabel(iso) {
+  const d = new Date(`${iso}T12:00:00`);
+  return isNaN(d) ? iso : d.toLocaleDateString("hu-HU", { month: "short", day: "numeric" });
+}
+
+function gwMonthLabel(ym) {
+  const d = new Date(`${ym}-15T12:00:00`);
+  return d.toLocaleDateString("hu-HU", { year: "numeric", month: "long" });
+}
+
+function gwMeters(cm, maxDecimals = 1) {
+  return `${waterNum(cm / 100, maxDecimals)} m`;
+}
+
+// "0,8 m-rel mélyebben, mint ilyenkor szokott" / "nagyjából a szokásos szinten"
+function gwDevText(devCm, monthIdx) {
+  if (devCm === null || devCm === undefined) return "nincs hozzá 30 éves átlag";
+  const when = monthIdx === undefined ? "ilyenkor" : GW_MONTHS_IN[monthIdx];
+  if (Math.abs(devCm) < GW_USUAL_CM) return `nagyjából a szokásos szinten`;
+  return devCm < 0
+    ? `${gwMeters(-devCm)}-rel mélyebben, mint ${when} szokott`
+    : `${gwMeters(devCm)}-rel magasabban, mint ${when} szokott`;
+}
+
+function gwFreshWells(gw, today = new Date()) {
+  return gw.wells.filter(w => {
+    if (!w.date || w.level_cm === null) return false;
+    const age = (today - new Date(`${w.date}T12:00:00`)) / 86400000;
+    return age <= GW_FRESH_DAYS;
+  });
+}
+
+function gwWellTitle(w) {
+  const name = w.name || w.town;
+  return w.town && !name.includes(w.town) ? `${name} (${w.town})` : name;
+}
+
+function gwDistrictAt(geo, lat, lon) {
+  if (!geo || !geo.districts) return null;
+  for (const [code, rings] of Object.entries(geo.districts)) {
+    let inside = false;
+    for (const ring of rings) if (pointInRing(lon, lat, ring)) inside = !inside;
+    if (inside) return code;
+  }
+  return null;
+}
+
+// Pont-térkép: a kutak a szokásostól való eltérés szerint. Mélyebben, mint
+// szokott (szárazabb): üres karika; magasabban: teli akcentus-kör; a kör mérete
+// az eltérés nagysága. Nagyjából szokásos vagy átlag nélküli: kis szürke pont.
+// A viewBox a figura valódi szélessége (px), így a jelölők és a betűk mobilon
+// sem zsugorodnak olvashatatlanra.
+function gwFigureWidth(svgEl) {
+  const w = (svgEl.parentElement && svgEl.parentElement.clientWidth) || Math.min(640, window.innerWidth - 32);
+  return Math.round(Math.min(640, Math.max(300, w)));
+}
+
+function buildGroundwaterMap(svgEl, legendEl, popupEl, wells, point) {
+  const VB_W = gwFigureWidth(svgEl), VB_H = Math.round(VB_W * 0.625), M = 8;
+  const minLon = 16.05, maxLon = 22.95, minLat = 45.7, maxLat = 48.62;
+  const proj = fitFlatProjection(minLon, maxLon, minLat, maxLat, VB_W - 2 * M, VB_H - 2 * M);
+  const P = (lat, lon) => { const p = proj(lat, lon); return { x: p.x + M, y: p.y + M }; };
+  let markup = "";
+  const ring = selectCountryBorderRing(minLon, maxLon, minLat, maxLat);
+  if (ring) {
+    markup += `<path d="${ring.map(([lon, lat], i) => { const p = P(lat, lon); return `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join("")}Z" fill="var(--surface)" stroke="var(--fg)" stroke-width="1"></path>`;
+  }
+  // Keskeny térképen kisebb körök, különben egymásra torlódnak.
+  const rScale = Math.max(0.62, VB_W / 640);
+  const radius = dev => (2.2 + Math.min(Math.abs(dev), 300) / 300 * 4.6) * rScale;
+  const shown = [];
+  // A kicsik alul, a nagy eltérésűek felül, hogy ne takarják el egymást.
+  const ordered = [...wells].sort((a, b) => Math.abs(a.dev_cm ?? 0) - Math.abs(b.dev_cm ?? 0));
+  for (const w of ordered) {
+    const { x, y } = P(w.lat, w.lon);
+    const dev = w.dev_cm;
+    let dot;
+    if (dev === null || dev === undefined || Math.abs(dev) < GW_USUAL_CM) {
+      dot = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="var(--muted)"></circle>`;
+    } else if (dev < 0) {
+      dot = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius(dev).toFixed(1)}" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.1"></circle>`;
+    } else {
+      dot = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius(dev).toFixed(1)}" fill="var(--accent)"></circle>`;
+    }
+    markup += dot;
+    shown.push({ w, x, y });
+  }
+  if (point && point.lat !== undefined) {
+    const h = P(point.lat, point.lon);
+    markup += `<g class="water-here" role="img" aria-label="${gwEsc(point.name || "a keresett helyszín")}">` +
+      `<circle cx="${h.x.toFixed(1)}" cy="${h.y.toFixed(1)}" r="3" fill="var(--fg)"></circle>` +
+      `<circle cx="${h.x.toFixed(1)}" cy="${h.y.toFixed(1)}" r="7.5" fill="none" stroke="var(--fg)" stroke-width="1.5"></circle></g>`;
+  }
+  svgEl.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
+  if (svgEl.parentElement) svgEl.parentElement.style.setProperty("--ar", (VB_W / VB_H).toFixed(3));
+  svgEl.innerHTML = markup;
+
+  // Buborék: a mutatóhoz legközelebbi kút (svg-koordinátában legfeljebb 14 egység).
+  const nearestAt = (clientX, clientY) => {
+    const ctm = svgEl.getScreenCTM();
+    if (!ctm) return null;
+    const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    let best = null, bestD = 14 * 14;
+    for (const s of shown) {
+      const d = (s.x - pt.x) ** 2 + (s.y - pt.y) ** 2;
+      if (d < bestD) { bestD = d; best = s; }
+    }
+    return best;
+  };
+  const html = w => {
+    const m = new Date(`${w.date}T12:00:00`).getMonth();
+    return `<strong>${gwEsc(gwWellTitle(w))}</strong>` +
+      `<span>${gwMeters(w.level_cm, 2)} mélyen (${gwDateLabel(w.date)})</span>` +
+      `<span>${gwDevText(w.dev_cm, m)}</span>` +
+      (w.well_depth_cm ? `<span>a kút ${gwMeters(w.well_depth_cm)} mély${w.owner ? `, ${gwEsc(w.owner)}` : ""}</span>` : "");
+  };
+  let pinned = false;
+  const clear = () => { mapPopupHide(popupEl); pinned = false; };
+  svgEl.onpointermove = e => {
+    if (e.pointerType !== "mouse" || pinned) return;
+    const s = nearestAt(e.clientX, e.clientY);
+    if (s) mapPopupShow(popupEl, e.clientX, e.clientY, html(s.w)); else mapPopupHide(popupEl);
+  };
+  svgEl.onpointerleave = e => { if (e.pointerType === "mouse" && !pinned) clear(); };
+  svgEl.onclick = e => {
+    e.stopPropagation();
+    const s = nearestAt(e.clientX, e.clientY);
+    if (s) { mapPopupShow(popupEl, e.clientX, e.clientY, html(s.w)); pinned = true; } else clear();
+  };
+  if (buildGroundwaterMap.closer) document.removeEventListener("click", buildGroundwaterMap.closer);
+  buildGroundwaterMap.closer = clear;
+  document.addEventListener("click", clear);
+
+  legendEl.textContent = "Üres karika: a víz mélyebben van, mint ilyenkor szokott (minél nagyobb, annál inkább). " +
+    "Kék kör: magasabban. Kis szürke pont: nagyjából a szokásos szinten, vagy nincs hozzá 30 éves átlag. " +
+    "Rámutatva vagy koppintva a kút adatai látszanak.";
+}
+
+// Havi készlet-idősor: a mért készlet (akcentus) és ugyanannak a hónapnak a
+// 30 éves átlaga (szaggatott).
+function buildGroundwaterStorageChart(svgEl, storage) {
+  const W = gwFigureWidth(svgEl), H = Math.round(Math.max(220, W * 0.5)), L = 62, R = 10, T = 14, B = 30;
+  const n = storage.months.length;
+  const all = [...storage.total_km3, ...storage.avg30_km3];
+  let lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+  if (hi - lo < 10) hi = lo + 10;
+  const X = i => L + (W - L - R) * (n === 1 ? 0.5 : i / (n - 1));
+  const Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const line = vals => vals.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+  let m = "";
+  const step = (hi - lo) / 2;
+  for (let k = 0; k <= 2; k++) {
+    const v = lo + k * step;
+    m += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--border)" stroke-width="1"></line>` +
+      `<text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="13" fill="var(--muted)">${waterNum(v, 0)} km³</text>`;
+  }
+  storage.months.forEach((ym, i) => {
+    // Keskeny ábrán csak minden második év felirata fér el.
+    if (ym.endsWith("-01") && (W >= 480 || Number(ym.slice(0, 4)) % 2 === 1)) {
+      m += `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--fg)"></line>` +
+        `<text x="${X(i).toFixed(1)}" y="${H - B + 20}" text-anchor="middle" font-size="13" fill="var(--muted)">${ym.slice(0, 4)}</text>`;
+    }
+  });
+  m += `<path d="${line(storage.avg30_km3)}" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="5 4"></path>`;
+  m += `<path d="${line(storage.total_km3)}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"></path>`;
+  const li = n - 1;
+  m += `<circle cx="${X(li).toFixed(1)}" cy="${Y(storage.total_km3[li]).toFixed(1)}" r="4.5" fill="var(--accent)"></circle>`;
+  svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (svgEl.parentElement) svgEl.parentElement.style.setProperty("--ar", (W / H).toFixed(3));
+  svgEl.setAttribute("aria-label",
+    `sekély talajvíz-készlet havonta ${gwMonthLabel(storage.months[0])} és ${gwMonthLabel(storage.months[li])} között; ` +
+    `legutóbb ${waterNum(storage.total_km3[li], 0)} km³, a 30 éves átlag ${waterNum(storage.avg30_km3[li], 0)} km³`);
+  svgEl.innerHTML = m;
+}
+
+async function buildGroundwater(point) {
+  const section = document.getElementById("water-groundwater-section");
+  let gw;
+  try {
+    gw = await loadGroundwater();
+  } catch (err) {
+    console.error(err);
+    section.hidden = true;
+    return;
+  }
+  const fresh = gwFreshWells(gw);
+  const withDev = fresh.filter(w => w.dev_cm !== null && w.dev_cm !== undefined);
+  const median = arr => { const s = [...arr].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+  const medDev = median(withDev.map(w => w.dev_cm));
+  const medLevel = median(fresh.map(w => w.level_cm));
+  // A hónap a legfrissebb mérésé (január elején még a decemberi mérések látszanak).
+  const newestIso = gw.wells_summary && gw.wells_summary.newest_measurement;
+  const nowMonth = (newestIso ? new Date(`${newestIso}T12:00:00`) : new Date()).getMonth();
+
+  const headline = document.getElementById("water-gw-headline");
+  if (medDev === null) {
+    headline.textContent = `középen ${gwMeters(medLevel)} mélyen`;
+    document.getElementById("water-gw-detail").textContent = `${fresh.length} kút friss mérése alapján`;
+  } else {
+    headline.textContent = Math.abs(medDev) < GW_USUAL_CM
+      ? "nagyjából a szokásos mélységben"
+      : medDev < 0 ? `${gwMeters(-medDev)}-rel mélyebben a szokásosnál` : `${gwMeters(medDev)}-rel magasabban a szokásosnál`;
+    document.getElementById("water-gw-detail").textContent =
+      `a mért kutak középértéke; a víz most középen ${gwMeters(medLevel)}-re van a felszín alatt (${fresh.length} kút, az utolsó két hét mérései)`;
+  }
+  const lower = withDev.filter(w => w.dev_cm <= -GW_USUAL_CM).length;
+  const higher = withDev.filter(w => w.dev_cm >= GW_USUAL_CM).length;
+  document.getElementById("water-gw-wells-line").textContent = withDev.length
+    ? `A 30 éves ${["januári", "februári", "márciusi", "áprilisi", "májusi", "júniusi", "júliusi", "augusztusi", "szeptemberi", "októberi", "novemberi", "decemberi"][nowMonth]} átlaghoz képest mélyebben: ${lower} kút, nagyjából annyi: ${withDev.length - lower - higher}, magasabban: ${higher}.`
+    : "";
+
+  // Saját hely: a legközelebbi friss kutak és a vízhiány-körzet.
+  const localBox = document.getElementById("water-gw-local");
+  localBox.hidden = true;
+  if (point && point.lat !== undefined) {
+    const near = fresh
+      .map(w => ({ w, km: distanceKm(point.lat, point.lon, w.lat, w.lon) }))
+      .filter(x => x.km <= GW_NEAR_KM)
+      .sort((a, b) => a.km - b.km)
+      .slice(0, 3);
+    let district = null;
+    try {
+      const geo = await loadGwDistricts();
+      const code = gwDistrictAt(geo, point.lat, point.lon);
+      district = code ? gw.districts.find(d => d.code === code) : null;
+    } catch (err) { console.error(err); }
+    if (near.length || district) {
+      document.getElementById("water-gw-local-title").textContent =
+        near.length ? `${point.name || "A keresett hely"} legközelebbi talajvízkútjai` : `${point.name || "A keresett hely"} környéke`;
+      document.getElementById("water-gw-local-list").innerHTML = near.map(({ w, km }) => {
+        const m = new Date(`${w.date}T12:00:00`).getMonth();
+        return `<li><span>${gwEsc(gwWellTitle(w))}, ${waterNum(km, 0)} km</span>` +
+          `<span>${gwMeters(w.level_cm)} mélyen; ${gwDevText(w.dev_cm, m)}</span></li>`;
+      }).join("");
+      document.getElementById("water-gw-local-list").hidden = !near.length;
+      document.getElementById("water-gw-district").textContent = district
+        ? `Vízhiány-körzet: ${district.name} (${district.vizig}). Elrendelt vízhiány-fokozat: ` +
+          (district.level ? `${district.level}, ${gwDateLabel(district.level_since)} óta.` : "nincs.") +
+          (district.topsoil_pct !== null && district.topsoil_pct !== undefined
+            ? ` A felső talajréteg hasznosítható nedvessége a vízügy számítása szerint ${district.topsoil_pct}%.` : "")
+        : "";
+      localBox.hidden = false;
+    }
+  }
+
+  section.hidden = false;
+  buildGroundwaterMap(
+    document.getElementById("water-gw-map"),
+    document.getElementById("water-gw-map-legend"),
+    document.getElementById("water-gw-tooltip"),
+    fresh,
+    point
+  );
+
+  const st = gw.storage;
+  if (st && st.months && st.months.length) {
+    const li = st.months.length - 1;
+    const dev = st.total_km3[li] - st.avg30_km3[li];
+    const balatons = Math.abs(dev) / (BALATON_LITERS / 1e12);
+    document.getElementById("water-gw-storage-headline").textContent =
+      balatons < SOIL_MIN_VISIBLE_BALATON ? "nagyjából a szokásos mennyiség"
+        : dev < 0 ? `kb. ${waterNum(balatons, 0)} Balatonnyi hiányzik` : `kb. ${waterNum(balatons, 0)} Balatonnyival több a szokásosnál`;
+    document.getElementById("water-gw-storage-detail").textContent =
+      `${gwMonthLabel(st.latest_month)}: ${waterNum(st.total_km3[li], 0)} km³, a 30 éves átlag ugyanebben a hónapban ${waterNum(st.avg30_km3[li], 0)} km³`;
+    buildGroundwaterStorageChart(document.getElementById("water-gw-storage-chart"), st);
+  }
+
+  const src = gw.source || {};
+  const newest = gw.wells_summary && gw.wells_summary.newest_measurement;
+  document.getElementById("water-gw-source").innerHTML =
+    `Forrás: <a href="${gwEsc(src.url || "https://vizhiany.vizugy.hu")}" target="_blank" rel="noopener">${gwEsc(src.name || "OVF / vízügyi igazgatóságok")}</a>, ` +
+    `${gwEsc(src.note || "előzetes, ellenőrizetlen mérések")}. ` +
+    (newest ? `Legutóbbi kútmérés: ${gwDateLabel(newest)} ` : "") +
+    (gw.generated_at ? `Letöltve: ${formatUpdatedAt(gw.generated_at)}.` : "");
+  section.hidden = false;
+}
+
 async function fetchWaterSnapshot(name) {
   const res = await fetch(`${PUSH_WORKER_URL}/${name}`);
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
@@ -3646,6 +3967,11 @@ async function buildWaterPanel(point) {
   statusEl.hidden = false;
   statusEl.textContent = "töltés…";
   setWaterLoading(true);
+
+  // A talajvíz-adat (saját statikus fájl) már most induljon, a buildGroundwater
+  // később ugyanezt a betöltést várja meg.
+  loadGroundwater().catch(() => {});
+  loadGwDistricts().catch(() => {});
 
   try {
     // A saját hely talajprofilja párhuzamosan jön, és a hibája nem buktatja
@@ -3756,6 +4082,15 @@ async function buildWaterPanel(point) {
     );
     document.getElementById("water-map-section").hidden = false;
     watchFigureScale(document.getElementById("water-relief-map"), 640);
+
+    // 2b. Talajvíz: saját fájlból (nem a workerből), a hibája nem buktatja el
+    // a panelt (ilyenkor a szakasz rejtve marad).
+    try {
+      await buildGroundwater(point);
+    } catch (err) {
+      console.error(err);
+      document.getElementById("water-groundwater-section").hidden = true;
+    }
 
     // 2b. Folyók: a hálózat-térkép (rámutatásra mért vízállás + idősor) és a
     // lenti lista EGY szakasz: a térképen egy folyóra kattintva ugyanaz a
@@ -3921,7 +4256,7 @@ function resetWaterPanelNow() {
   const panel = document.getElementById("water-panel");
   panel.hidden = true;
   cigandStopAnimation();
-  for (const id of ["water-cta-cigand", "water-cigand-section", "water-soil-section", "water-map-section", "water-river-net-section", "water-channels-section", "water-local-section", "water-balance-section", "water-lakes-section"]) {
+  for (const id of ["water-cta-cigand", "water-cigand-section", "water-soil-section", "water-map-section", "water-groundwater-section", "water-river-net-section", "water-channels-section", "water-local-section", "water-balance-section", "water-lakes-section"]) {
     document.getElementById(id).hidden = true;
   }
   document.getElementById("water-status").hidden = false;

@@ -4,7 +4,7 @@
              jegyzék. A saját hely szekciója ez után jön. -->
         <header class="water-intro">
           <h2 class="water-title">Víz Magyarországon</h2>
-          <p class="about water-intro-text">Mennyi víz van a talajban, milyen magas a vízállás a folyókon és a tavakon, hová futnak a csatornák, és honnan jön, hova megy a víz egy évben. A talajadat Open-Meteo modell-becslés, a vízállás a hydroinfo.hu mérőállomásaiból jön.</p>
+          <p class="about water-intro-text">Mennyi víz van a talajban, milyen magas a vízállás a folyókon és a tavakon, hová futnak a csatornák, és honnan jön, hova megy a víz egy évben. A talajadat Open-Meteo modell-becslés, a vízállás a hydroinfo.hu mérőállomásaiból, a talajvíz a vízügy (OVF) kútjaiból jön.</p>
           <p id="water-status" class="context">töltés…</p>
           <p id="water-updated" class="context" hidden></p>
           <a class="water-cta" id="water-cta-cigand" href="#water-cigand-section" hidden>Most történik Cigándon!</a>
@@ -17,6 +17,7 @@
           <a href="#water-local-section">Itt</a>
           <a href="#water-soil-section">Talaj</a>
           <a href="#water-map-section">Térkép</a>
+          <a href="#water-groundwater-section">Talajvíz</a>
           <a href="#water-river-net-section">Folyók</a>
           <a href="#water-channels-section">Csatornák</a>
           <a href="#water-balance-section">Vízmérleg</a>
@@ -64,6 +65,35 @@
             <summary>hogyan olvasd?</summary>
             <div id="water-map-howto"></div>
           </details>
+        </section>
+
+        <!-- 2b. Talajvíz: a vízügy kútjai és sekély talajvíz-készlete
+             (data/talajviz.json, naponta a groundwater.yml Action tölti le,
+             ld. tools/fetch_groundwater.py). A felső 81 cm-es talajmodell
+             (Open-Meteo) mellé a mélyebb, mért réteg. -->
+        <section class="water-section" id="water-groundwater-section" hidden>
+          <h3 class="question">milyen mélyen van most a talajvíz?</h3>
+          <p class="place-line" id="water-gw-headline"></p>
+          <p class="context" id="water-gw-detail"></p>
+          <p class="context" id="water-gw-wells-line"></p>
+          <div class="water-river-net-table water-gw-local" id="water-gw-local" hidden>
+            <h4 id="water-gw-local-title"></h4>
+            <ul id="water-gw-local-list"></ul>
+            <p class="about" id="water-gw-district"></p>
+          </div>
+          <figure class="water-figure fig-medium" style="--ar: 1.6">
+            <svg id="water-gw-map" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="group" aria-label="talajvízkutak térképe: mennyivel van a víz a szokásosnál mélyebben vagy magasabban"></svg>
+            <div id="water-gw-tooltip" class="water-map-tooltip" hidden></div>
+            <figcaption id="water-gw-map-legend"></figcaption>
+          </figure>
+          <h3 class="question water-subhead">mennyi víz van a sekély talajvízben?</h3>
+          <p class="place-line" id="water-gw-storage-headline"></p>
+          <p class="context" id="water-gw-storage-detail"></p>
+          <figure class="water-figure fig-medium" style="--ar: 2">
+            <svg id="water-gw-storage-chart" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" role="img"></svg>
+            <figcaption>Folytonos vonal: a 29 sekély felszín alatti víztest pórusaiban tárolt víz havonta. Szaggatott: ugyanannak a hónapnak a 30 éves átlaga.</figcaption>
+          </figure>
+          <p class="about water-gw-source" id="water-gw-source"></p>
         </section>
 
         <!-- 2c. Folyóhálózat: a dombormű fölötti jelölőktől KÜLÖN, önálló

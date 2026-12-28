@@ -36,3 +36,14 @@
 
 /vizallas.js
   Cache-Control: no-cache
+
+# Üzemeltetői állapot-dashboard (allapot/index.html): ne indexeljék.
+/allapot/*
+  X-Robots-Tag: noindex
+
+# A talajvíz-adat naponta változik, fix URL-en: a böngésző ellenőrizze újra.
+/data/talajviz.json
+  Cache-Control: no-cache
+
+/data/vizhiany-korzetek.json
+  Cache-Control: no-cache
