@@ -436,36 +436,44 @@ Cloudflare Workers-en. A VAPID privát kulcs Wrangler secret-ként van tárolva
 **CORS**: csak a `holazeso.hu`/`holazeső.hu`/`xn--holazes-8mb.hu` originek
 engedélyezettek.
 
-## Csapadék-bejelentés (2026-12-27, egyelőre kikapcsolva)
+## Csapadék-bejelentés (2026-12-27, élesben 2026-12-28 óta)
 
-"Nálam esik" és télen "nálam havazik, X cm" bejelentés. A felhasználó kérésére
-védetten épült, és egyelőre NEM látszik: a `script.js` `SNOW_REPORT_ENABLED =
-false`; a `REPORTS_ON` csak `?bejelentes=1` esetén igaz. Ilyenkor jelenik meg a
-lábléc űrlapja (`#snow-report`; a hó-gomb és a hóvastagság `data-winter`,
-csak novembertől márciusig), és a radaron a jelölők. A keresési választ a
-bejelentések nem befolyásolják.
+"Esik", télen "Havazik" (hóvastagsággal) és "Nem esik" bejelentés. A
+`script.js` `SNOW_REPORT_ENABLED = true` (false-ra állítva a `REPORTS_ON` csak
+`?bejelentes=1` esetén igaz). Az űrlap (`#snow-report`) a "Következő 12 óra"
+statisztika-kártya alján van, vékony elválasztó alatt (a felhasználó kérésére
+került a láblécből ide, a radar közelébe; a hó-gomb és a hóvastagság
+`data-winter`, csak novembertől márciusig). A "Nem esik" körvonalas gomb, a
+radarra nem kerül, csak a modell ellenőrzéséhez gyűjtjük. Sikeres esős/havas
+bejelentés után a radar-jelölők gyorsítótár nélkül újratöltődnek, hogy a
+bejelentő lássa a sajátját. A keresési választ a bejelentések nem
+befolyásolják. Olvasás: a Telegram-bot `/bejelentesek` parancsa (ld.
+"Állapotfigyelés és Telegram-riasztás").
 
 - **Hely**: mindig a böngésző friss helymeghatározása (nem a keresett hely),
   0,05°-ra (~5 km) kerekítve a kliensen és a workerben is.
 - **Worker** (`POST /report`): csak az éles originekről, legfeljebb 1 KB, pontosan
-  `kind` ("snow"/"rain"), `lat`, `lon`, `depth_cm` (hónál null vagy 0-300 egész,
-  esőnél null) mezőkkel; IP-nként 30 percenként 1 és naponta 4, összesen napi
+  `kind` ("snow"/"rain"/"dry"), `lat`, `lon`, `depth_cm` (hónál null vagy 0-300
+  egész, esőnél és "nem esik"-nél null) mezőkkel; IP-nként 30 percenként 1 és naponta 4, összesen napi
   300 (a KV napi 1000 írásából a push-nak is maradjon). Az IP-t nem tárolja,
   csak a napi sóval képzett hash-t; 7 nap után a bejelentés kiesik. Egyetlen
   KV kulcs (`snow_reports`, a név történeti). Minden bejelentéshez elmenti, mit
   mondott ott abban a percben az Open-Meteo modell (`model`: mm/óra, hó, WMO-kód,
   `agrees`), a rate limit UTÁN, 2,5 mp-es időkorláttal (hibánál `null`), hogy
-  a bekapcsolás előtt látszódjon, mennyire megbízhatók a bejelentések.
+  látszódjon, mennyire megbízhatók a bejelentések ("dry"-nál `agrees`, ha a
+  modell sem mutat csapadékot).
 - **Radar**: `GET /reports/recent` (origin-ellenőrzött, 60 mp cache) az utolsó
-  60 perc bejelentései (hely, típus, hóvastagság, kor; hash és modell nélkül).
+  60 perc esős és havas bejelentései (hely, típus, hóvastagság, kor; hash,
+  modell és a "dry" bejelentések nélkül).
   A `loadRadarReports` csak a végleges fázisban kéri le (a 6. szabályt nem
   érinti), a `radarDrawReports` a városfeliratok vetítésével rajzolja a
   `#radar-reports` rétegre: piktogram szaggatott `--fg` keretben, hogy ne
   keveredjen a modell akcentus színű pöttyeivel; `<title>`: "bejelentés:
   havazik, 8 cm hó, 12 perce".
 - **Admin**: a `REPORTS_TOKEN` secrettel védett `GET /reports` (minden mező a hash
-  nélkül). Bekapcsolás előtt az /az-oldalrol/ adatvédelmi szövegét is ki kell
-  egészíteni.
+  nélkül); nem kötelező, a Telegram-parancs is listázza őket. Az adatkezelés
+  leírása az /az-oldalrol/ "Csapadék-bejelentés" részében
+  (`tools/build_pages.py`); ha a tárolt mezők változnak, azt is frissíteni kell.
 
 ## Radar minimális magassága (2026-12-27)
 

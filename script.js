@@ -131,10 +131,11 @@ function formatMm(mm) {
 // találatnak, a szövegek pedig hóról szólnak. A keresés menete, a radar és az
 // adatérkezéshez kötött felfestés változatlan, csak az "esik-e" feltétel más.
 const SNOW_MODE = window.HOLAZESO_MODE === "ho";
-// Csapadék-bejelentés (űrlap a láblécben, jelölők a radaron): egyelőre
-// kikapcsolva, csak ?bejelentes=1-gyel látszik. Bekapcsolás: true, és előtte
-// az /az-oldalrol/ adatvédelmi szövegét ki kell egészíteni.
-const SNOW_REPORT_ENABLED = false;
+// Csapadék-bejelentés (űrlap a "Következő 12 óra" kártyán, jelölők a
+// radaron). 2026-12-28 óta élesben; az adatkezelés az /az-oldalrol/
+// "Csapadék-bejelentés" részében. false-ra állítva csak ?bejelentes=1-gyel
+// látszik.
+const SNOW_REPORT_ENABLED = true;
 const REPORTS_ON = SNOW_REPORT_ENABLED || new URLSearchParams(location.search).get("bejelentes") === "1";
 // Télen (novembertől márciusig, mint a /ho/ link) a főoldal a legközelebbi
 // csapadék után a legközelebbi havazást is megkeresi ("és hol esik a hó?"),
@@ -1294,10 +1295,11 @@ function radarDrawPlaces() {
 // helyükön maradnak. Hiba esetén egyszerűen nincs jelölő.
 let radarReports = [];
 
-async function loadRadarReports() {
+// fresh: a saját bejelentés után, a böngésző 60 mp-es gyorsítótárát megkerülve.
+async function loadRadarReports(fresh = false) {
   if (!REPORTS_ON) return;
   try {
-    const res = await fetch(PUSH_WORKER_URL + "/reports/recent");
+    const res = await fetch(PUSH_WORKER_URL + "/reports/recent", fresh ? { cache: "no-cache" } : {});
     if (!res.ok) return;
     const list = await res.json();
     radarReports = Array.isArray(list) ? list.filter(r =>
@@ -3223,9 +3225,9 @@ function parseSharedLocationFromURL() {
   if (snowLink && !SNOW_MODE && (month >= 11 || month <= 3)) snowLink.hidden = false;
 }
 
-// Csapadék-bejelentés ("nálam esik" / télen "nálam havazik, X cm"). Egyelőre
-// KIKAPCSOLVA (REPORTS_ON, a fájl elején): az űrlap és a radar-jelölők csak
-// ?bejelentes=1 esetén jelennek meg (kipróbáláshoz). A hely mindig a böngésző
+// Csapadék-bejelentés ("esik", télen "havazik, X cm", vagy "nem esik"). A
+// REPORTS_ON (a fájl elején) kapcsolja; a "nem esik" nem kerül a radarra,
+// csak a modell ellenőrzéséhez gyűjtjük. A hely mindig a böngésző
 // friss helymeghatározása (nem a keresett hely, ami lehet egy település
 // oldala vagy beírt név), 0,05°-ra (~5 km) kerekítve; a worker is kerekít.
 // A visszaélés elleni korlátok (IP-nként 30 percenként 1, napi felső határ) a
@@ -3238,13 +3240,14 @@ function parseSharedLocationFromURL() {
     form.hidden = false;
     if (winter) {
       form.querySelectorAll("[data-winter]").forEach(el => { el.hidden = false; });
-      document.getElementById("snow-report-q").textContent = "Nálad most esik vagy havazik? Jelentsd be!";
+      document.getElementById("snow-report-q").textContent = "Nálad most esik vagy havazik?";
     }
     const status = document.getElementById("snow-report-status");
     const buttons = form.querySelectorAll('button[type="submit"]');
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      const kind = e.submitter && e.submitter.value === "snow" ? "snow" : "rain";
+      const value = e.submitter && e.submitter.value;
+      const kind = value === "snow" || value === "dry" ? value : "rain";
       const depthText = document.getElementById("snow-report-depth").value.trim();
       const depth = kind === "snow" && depthText !== "" ? Math.round(Number(depthText)) : null;
       if (depth !== null && !(depth >= 0 && depth <= 300)) {
@@ -3261,6 +3264,7 @@ function parseSharedLocationFromURL() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ kind, lat: round(pos.lat), lon: round(pos.lon), depth_cm: depth }),
         });
+        if (res.ok && kind !== "dry") loadRadarReports(true);
         status.textContent = res.ok ? "Köszönjük, rögzítettük."
           : res.status === 429 ? "Nemrég már jelentettél innen; fél óra múlva újra lehet."
           : "Nem sikerült elküldeni, próbáld újra később.";

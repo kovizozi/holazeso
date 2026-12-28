@@ -3696,17 +3696,36 @@ body.vz-embed {
   margin: 0 0 var(--sp-3);
 }
 
+/* Csapadék-bejelentés a "Következő 12 óra" kártya alján: vékony elválasztó
+   vonal, a gombok egy sorban (keskeny kijelzőn tördelődnek). */
 .snow-report {
-  margin: 0 auto var(--sp-4);
-  padding: var(--sp-2) var(--sp-3);
-  max-width: 420px;
-  background: var(--surface);
-  border-radius: var(--radius-card);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border);
 }
 
 .snow-report-q {
-  margin: 0 0 var(--sp-1);
+  margin: 0 0 var(--sp-2);
   font-weight: 600;
+}
+
+.snow-report-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+}
+
+/* "Nem esik": körvonalas gomb, hogy a csapadékos gomboktól elkülönüljön. */
+.snow-report .snow-report-dry {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.snow-report button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .snow-report-depth {
@@ -3725,10 +3744,6 @@ body.vz-embed {
   background: var(--bg);
   color: var(--fg);
   border-radius: 8px;
-}
-
-.snow-report button[type="submit"] + button[type="submit"] {
-  margin-left: var(--sp-1);
 }
 
 /* Bejelentés a radaron: a csapadék piktogramja szaggatott, --fg színű keretben,
