@@ -4,7 +4,7 @@
   "ajka": {
    "last": "2026-12-24",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.2,
    "tomorrow_prob": 23,
    "water": {
     "km": 33,
@@ -424,7 +424,7 @@
   "fonyod": {
    "last": "2026-12-24",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0.5,
+   "tomorrow_mm": 0,
    "tomorrow_prob": 38,
    "water": {
     "km": 29,
@@ -599,7 +599,7 @@
   "kaposvar": {
    "last": "2026-12-22",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0.4,
+   "tomorrow_mm": 0.3,
    "tomorrow_prob": 33,
    "water": {
     "km": 60,
@@ -753,7 +753,7 @@
   "koszeg": {
    "last": "2026-12-25",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.1,
    "tomorrow_prob": 18,
    "water": {
     "km": 37,
@@ -991,7 +991,7 @@
   "nagyatad": {
    "last": "2026-12-22",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.1,
    "tomorrow_prob": 5,
    "water": {
     "km": 46,
@@ -1250,7 +1250,7 @@
   "sarvar": {
    "last": "2026-12-24",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.3,
    "tomorrow_prob": 18,
    "water": {
     "km": 56,
@@ -1481,7 +1481,7 @@
   "szombathely": {
    "last": "2026-12-25",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0.3,
+   "tomorrow_mm": 0.5,
    "tomorrow_prob": 18,
    "water": {
     "km": 54,
@@ -1523,7 +1523,7 @@
   "tapolca": {
    "last": "2026-12-24",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.1,
    "tomorrow_prob": 40,
    "water": {
     "km": 32,
@@ -1656,7 +1656,7 @@
   "varpalota": {
    "last": "2026-12-22",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.2,
    "tomorrow_prob": 20,
    "water": {
     "km": 33,
@@ -1684,7 +1684,7 @@
   "veszprem": {
    "last": "2026-12-24",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.1,
    "tomorrow_prob": 28,
    "water": {
     "km": 20,
@@ -1705,7 +1705,7 @@
   "zalaegerszeg": {
    "last": "2026-12-25",
    "tomorrow": "2026-12-29",
-   "tomorrow_mm": 0.2,
+   "tomorrow_mm": 0,
    "tomorrow_prob": 13,
    "week_mm": 8.3
   },
