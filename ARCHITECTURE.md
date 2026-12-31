@@ -606,6 +606,21 @@ mérésekre és az előrejelzésekre egyformán futtatható mutató.
   (kb. 120 MB az odp.met.hu historikus archívumából), utána
   `python3 tools/front_model.py fit --hist <mappa> --frontcode <frontcode.csv>`
   (a `frontcode.csv` a `front-data` ágról). Kb. egy perc.
+- **Futtatás az előrejelzésekre** (`tools/front_forecast.py`, 3. lépés
+  kezdete): a `front-collect.yml` minden gyűjtés után lefuttatja a
+  `front-data` munkapéldányán. Forrásonként (mérés, legújabb AROME, legújabb
+  Open-Meteo) összerak egy órás állomási idősort: a lezajlott órákra a
+  mérést, utána az előrejelzést, és erre számolja a napi valószínűséget
+  (mérésből: az előző két nap és a ma eddig; előrejelzésből: ma és a
+  következő két nap, amennyit lefed; 4-nél több hiányzó jellemzőnél nincs
+  becslés). Kimenet: `forecast/YYYY/MM/<YYYYMMDD_HH>.json` minden futásról
+  (ebből mérjük később, mit mondott előre és mi lett belőle) és a
+  `front-latest.json` (ebből épül majd a kártya), benne az órás országos
+  nyomás-, nyomásváltozás-, hőmérséklet-, lökés- és esősállomás-arány
+  idősor forrásonként, valamint a HungaroMet utolsó kódjai. A sparse
+  checkoutban hiányzó legújabb AROME/Open-Meteo-fájlt `git show`-val olvassa.
+  Az első napokban a "ma" értéke hiányozhat, mert a mérési archívum
+  2026-12-30 délelőtt indult (a 24 órás változásokhoz kell az előző nap).
 
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 

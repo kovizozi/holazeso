@@ -62,6 +62,10 @@ jobs:
         env:
           FRONT_OPENMETEO: "1"
         run: python3 tools/front_collect.py --data ../front-data
+      - name: Front-jelző futtatása (mérés, AROME, Open-Meteo)
+        id: forecast
+        continue-on-error: true
+        run: python3 tools/front_forecast.py --data ../front-data
       - name: Feltöltés a front-data ágra (egyetlen, felülírt commit)
         run: |
           cd ../front-data
@@ -76,7 +80,7 @@ jobs:
           fi
           git push -q -f origin HEAD:front-data
       - name: Hiba jelzése
-        if: steps.collect.outcome == 'failure'
+        if: steps.collect.outcome == 'failure' || steps.forecast.outcome == 'failure'
         run: |
-          echo "Legalább egy forrás nem sikerült, ld. az Adatgyűjtés lépés naplóját."
+          echo "Legalább egy forrás vagy a front-jelző nem sikerült, ld. a lépések naplóját."
           exit 1
