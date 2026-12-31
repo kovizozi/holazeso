@@ -504,6 +504,62 @@ tartozó magasság, legfeljebb a nézetablak 60 %-a.
 - **Telegram-bot**: POST `/telegram` webhook, a `TELEGRAM_WEBHOOK_SECRET` (a Telegram `X-Telegram-Bot-Api-Secret-Token` fejléce) nélkül 403. Parancsok: `/status` vagy `/allapot` (csak az engedélyezett chateknek), `/bejelentesek` (a KV `snow_reports` utolsó 10 csapadék-bejelentése időponttal, típussal, hóvastagsággal, kerekített hellyel és a modell véleményével; a `who` hash-t nem írja ki; szintén csak az engedélyezett chateknek), `/start` és `/help` (megmondja a chat-azonosítót, amit fel kell venni). Beállítás: bot a @BotFather-nél; `npx wrangler secret put TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` (hosszú véletlen szöveg), `TELEGRAM_CHAT_IDS`; deploy; majd egyszer `curl "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url=https://holazeso-push-worker.kovizozi.workers.dev/telegram -d secret_token=<SECRET>`. A chat-azonosító a botnak küldött `/start` válaszában látszik.
 
 
+## Front-modell: adatgyűjtés (2026-12-31, `front-data` ág)
+
+Cél (a felhasználó döntése): orvosmeteorológiai "front-jelzés" dupla kártya a
+statisztika-kártyák alatt, kapcsolóval három forrás között (holazeso saját
+modell, Open-Meteo, HungaroMet AROME), és mindegyik mért pontosságával. A saját
+modell terve: a két modell súlyozott átlaga állomásonként és előrejelzési
+óránként a múltbeli hibájuk alapján, torzításjavítás, és az első órákban a
+friss mért nyomáshoz igazítás (MOS-szerű utófeldolgozás; fizikailag nem
+versenyzünk a modellekkel, a pontosságot mérjük, és akkor is kiírjuk, ha a
+miénk nem jobb). A mérce a HungaroMet állomási mérése. Az 1. lépés az
+adatgyűjtés, mert az AROME-ot sehol nem archiválják, és a pontossághoz hetek
+kellenek.
+
+- **Gyűjtő**: `tools/front_collect.py` (stdlib, az AROME netCDF-hez scipy). A
+  `front-collect.yml` Action hatóránként futtatja (a push-worker indítja 03:05,
+  09:05, 15:05, 21:05 UTC-kor, az AROME-futások megjelenése után; cron
+  tartalék). Forrásonként külön próbálkozik, hibánál a többi eredménye
+  megmarad, és az Action piros lesz (az állapot-dashboardon "Front-adatgyűjtés").
+- **Források** (HungaroMet Meteorológiai Adattár, odp.met.hu, feltétel: a forrás
+  feltüntetése; Open-Meteo CC BY 4.0):
+  - `obs-1h/`, `obs-10m/`: automata állomások óránként (kb. 290 állomás, ebből
+    kb. 73 tengerszinti nyomással, `p0`) és tízpercenként (műszerszinti `p`).
+    Időbélyeg UTC. A forrás csak 24 órát tart meg, ezért legalább naponta futni
+    kell. A napi fájlba fésülünk, a későbbi letöltés felülírja ugyanazt az
+    (időpont, állomás) sort. A Q_* oszlopokat (fenntartott) elhagyjuk.
+  - `arome/`: az AROME (2,5 km, 0,025 fokos rács, 49 óra) mind a 46 változója
+    (felszíni, valamint 1000/850/700/500 hPa és a határréteg), bilineárisan a
+    pontokra mintavételezve. A rács első sora a legészakibb (`La1`); ezt az
+    állomásokkal ellenőriztük (tengerszinti nyomás átlagos eltérése 0,49 hPa
+    73 állomáson). A forrás ciklusonként csak a legutóbbi futást tartja meg.
+    Egy futás kb. 2250 fájl, kb. 35 mp.
+  - `openmeteo/`: az Open-Meteo (best_match) 14 órás változója ugyanazokra a
+    pontokra, 100-as csomagokban. CSAK az Actionből (`FRONT_OPENMETEO=1`):
+    helyben az otthoni gyűjtővel közös IP keretét terhelné; tesztben tilos
+    (`--openmeteo-fixture` mintafájllal tesztelhető).
+  - `frontcode.csv`: a HungaroMet napi fronthatás-kódja 2023-tól (1 nincs,
+    2 meleg, 3 hideg, 4 meleg jellegű, 5 hideg jellegű, 6 kettős; a
+    meteorológus napi minősítése, nem modell). Ez lesz a front-jelző
+    visszatesztelésének címkéje.
+  - `meta/`: az állomás-metaadat fájlok, változáskor dátummal.
+- **Pontok** (`points.json`): 0,5 fokos rács (105 pont, 45,5-48,5 é. sz.,
+  16-23 k. h.) és minden állomás, amely a mérésekben megjelent.
+- **Tárolás**: a `front-data` ág history nélküli (minden futás egyetlen
+  commitot ír felül, `--amend` + force push), hogy a main ne hízzon. Méret:
+  kb. 3,5 MB/nap (egy AROME-futás kb. 0,5 MB), évente kb. 1,3 GB. Ezért az
+  Action nem tölti le: részleges klón (`--filter=blob:none`), sparse checkout
+  csak a gyökérfájlokkal és az előző/mostani havi mérésmappákkal; a push csak
+  az új fájlokat küldi. Ha a méret gond lesz, a régi hónapokat GitHub Release
+  assetbe kell költöztetni.
+- **Tömörítés, pontosság**: xz (stdlib lzma), a fizikailag értelmes
+  pontosságra kerekítve (0,1 K, 0,1 hPa, egész %), mert a zajos tizedesek
+  kétszeresére növelnék a méretet. Azonos tartalom azonos bájtokat ad.
+- **Helyi futtatás**: `python3 tools/front_collect.py --data <mappa>` (scipy
+  kell; `--arome-vars mslpres,T2 --arome-max-runs 1` gyors próbához, `--only`
+  egyes forrásokra). Open-Meteót helyben nem hív.
+
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 
 Telepíthető appként (Android "Install", iOS "Add to Home Screen"). A

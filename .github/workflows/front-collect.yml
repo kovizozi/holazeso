@@ -1,0 +1,82 @@
+name: Front-adatgyűjtés
+
+# A saját front-modellhez és a modellek pontosságának méréséhez gyűjt minden
+# nyers adatot (tools/front_collect.py): HungaroMet állomási mérések (órás és
+# tízperces), AROME-előrejelzés, napi fronthatás-kód, Open-Meteo-előrejelzés.
+#
+# Hatóránként, az AROME-futások megjelenése után (00/06/12/18 UTC + kb. 2,5
+# óra): a push-worker indítja workflow_dispatch-csel 03:05, 09:05, 15:05 és
+# 21:05 UTC-kor, a lenti cron csak tartalék.
+#
+# Az archívum a "front-data" ágon van, history nélkül (egyetlen, minden
+# futáskor felülírt commit), hogy a main ág ne hízzon. Évente kb. 1 GB lesz,
+# ezért nem töltjük le: részleges klón (blob:none) és sparse checkout, csak a
+# frissítendő fájlokkal; a push csak az új fájlokat küldi fel.
+on:
+  schedule:
+    - cron: "5 3,9,15,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: front-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Függőségek (netCDF-olvasás)
+        run: pip install scipy==1.14.1 numpy==2.1.3
+      - name: A front-data ág előkészítése (csak a frissítendő fájlok)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" front-data >/dev/null; then
+            git clone --depth 1 --filter=blob:none --no-checkout --branch front-data "$url" ../front-data
+            cd ../front-data
+            git sparse-checkout init --no-cone
+            # A gyökér fájljai, az AROME statikus mezői, és az állomási mérések
+            # előző és mostani havi mappája (ezekbe fésülünk be).
+            prev=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y/%m)
+            cur=$(date -u +%Y/%m)
+            git sparse-checkout set '/*.json' '/*.csv' '/arome/static.json' \
+              "/obs-1h/$prev/" "/obs-1h/$cur/" "/obs-10m/$prev/" "/obs-10m/$cur/"
+            git checkout front-data
+          else
+            mkdir ../front-data && cd ../front-data
+            git init -q -b front-data
+            git remote add origin "$url"
+          fi
+      - name: Adatgyűjtés
+        id: collect
+        continue-on-error: true
+        env:
+          FRONT_OPENMETEO: "1"
+        run: python3 tools/front_collect.py --data ../front-data
+      - name: Feltöltés a front-data ágra (egyetlen, felülírt commit)
+        run: |
+          cd ../front-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898583+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -A
+          msg="front-adatok $(date -u +%Y-%m-%dT%H:%MZ)"
+          if git rev-parse -q --verify HEAD >/dev/null; then
+            git commit -q --amend -m "$msg"
+          else
+            git commit -q -m "$msg"
+          fi
+          git push -q -f origin HEAD:front-data
+      - name: Hiba jelzése
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "Legalább egy forrás nem sikerült, ld. az Adatgyűjtés lépés naplóját."
+          exit 1
