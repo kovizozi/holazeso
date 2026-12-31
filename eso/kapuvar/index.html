@@ -40,7 +40,7 @@
 }
 </script>
 <!-- A ?v=N cache-busting: script.js/style.css módosításnál bővítsd a számot -->
-<link rel="stylesheet" href="/style.css?v=116">
+<link rel="stylesheet" href="/style.css?v=117">
 </head>
 <body>
 
@@ -230,6 +230,25 @@
             <div class="stats-chart-axis" id="stats-precip-axis" aria-hidden="true"></div>
             <p class="stats-note" id="stats-precip-legend" hidden>Sraffozott oszlop: havazás.</p>
           </section>
+
+          <!-- Front-jelzés: országos, nem a keresett helyre szól. Adat: a
+               front-data ág front-latest.json-ja (tools/front_forecast.py,
+               hatóránként); ld. script.js "Front-jelzés". Csak akkor
+               látszik, ha az adat megjött. -->
+          <section class="stats-card stats-card-wide" id="stats-front" aria-label="Front-jellegű időváltozás" hidden>
+            <p class="stats-line stats-front-head" id="stats-front-head"></p>
+            <div class="vz-seg stats-front-seg" role="group" aria-label="melyik előrejelzésből">
+              <button type="button" data-src="holazeso" aria-pressed="true">holazeso</button>
+              <button type="button" data-src="arome" aria-pressed="false">AROME</button>
+              <button type="button" data-src="openmeteo" aria-pressed="false">Open-Meteo</button>
+            </div>
+            <ul class="stats-days stats-front-days" id="stats-front-days"></ul>
+            <div id="stats-front-chart" class="stats-front-chart"></div>
+            <p class="stats-note" id="stats-front-chart-note"></p>
+            <p class="stats-line" id="stats-front-official"></p>
+            <p class="stats-note" id="stats-front-accuracy"></p>
+            <p class="stats-note">Az időjárás változását írja le, nem egészségügyi előrejelzés. A jelző a nyomás, a hőmérséklet, a szél és a csapadék országos változásából becsül; holazeso: a két előrejelzés átlaga, AROME: a HungaroMet modellje. Adat: HungaroMet (odp.met.hu), Open-Meteo.com.</p>
+          </section>
         </div>
       </div>
     </section>
@@ -302,7 +321,7 @@
   </footer>
 
   <script>window.HOLAZESO_PLACE = {"name": "Kapuvár", "lat": 47.595, "lon": 17.032, "countryCode": "HU"};</script>
-  <script src="/script.js?v=127"></script>
+  <script src="/script.js?v=128"></script>
   <script data-goatcounter="https://holazeso.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;5dc678fa1c1c4d7492c893821554ca4b&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>

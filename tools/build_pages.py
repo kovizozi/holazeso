@@ -1314,7 +1314,8 @@ def build_about_page(ctx):
         (ext("https://www.bigdatacloud.com/", "BigDataCloud"), "a helynév a koordinátából"),
         (ext("https://www.rainviewer.com/", "RainViewer"), "radarkép"),
         (ext("https://odp.met.hu/", "Meteorológiai Adattár, HungaroMet Nonprofit Zrt."),
-         "az éghajlati hőtérképek napi mérései 1901-től (átlagolva, simítva)"),
+         "az éghajlati hőtérképek napi mérései 1901-től (átlagolva, simítva); a front-jelzéshez "
+         "az állomási mérések, az AROME-előrejelzés és a napi fronthatás-kód"),
         (ext("https://www.hydroinfo.hu/", "hydroinfo.hu") + " (Országos Vízügyi Főigazgatóság)",
          "vízállás és előrejelzés"),
         (ext("https://vizhiany.vizugy.hu/", "vízügy, OVF és a vízügyi igazgatóságok"),

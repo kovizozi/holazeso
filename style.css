@@ -1124,7 +1124,30 @@ noscript .about {
   color: var(--muted);
 }
 
+/* Front-jelzés: a 2 x 2-es rács alatt a teljes szélességet kapja. */
+@media (min-width: 900px) {
+  .stats-card-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.stats-front-seg {
+  width: auto;
+  margin: var(--sp-2) auto;
+}
+
+.stats-front-days {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 610px;
+  margin: var(--sp-2) auto 0;
+}
+
+.stats-front-chart {
+  margin-top: var(--sp-3);
+}
+
 .stats-temp-bars svg,
+.stats-front-chart svg,
 .stats-next12 svg {
   display: block;
   width: 100%;

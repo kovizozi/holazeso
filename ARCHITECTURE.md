@@ -621,6 +621,20 @@ mérésekre és az előrejelzésekre egyformán futtatható mutató.
   checkoutban hiányzó legújabb AROME/Open-Meteo-fájlt `git show`-val olvassa.
   Az első napokban a "ma" értéke hiányozhat, mert a mérési archívum
   2026-12-30 délelőtt indult (a 24 órás változásokhoz kell az előző nap).
+- **Kártya** (`index.html` `#stats-front`, `script.js` "Front-jelzés", 4.
+  lépés): a statisztika-panel 2 x 2-es rácsa alatt, a teljes szélességben
+  (`.stats-card-wide`). Országos, nem a keresett helyre szól; a
+  `front-latest.json`-t a `raw.githubusercontent.com`-ról kéri (CORS: `*`,
+  5 perc cache), oldalbetöltésenként egyszer, a statisztika-panel
+  betöltésekor. Váltógomb: holazeso (az AROME- és az Open-Meteo-alapú
+  valószínűség átlaga), AROME, Open-Meteo. Három nap (ma, holnap,
+  holnapután) oszloppal, százalékkal és szóval (>= 70% valószínű, >= 40%
+  lehetséges, alatta nem valószínű) és a legvalószínűbb típussal; alatta az
+  országos légnyomás-görbe (az elmúlt 24 óra mérése fekete, az előrejelzés
+  kék, a "most" szaggatott), a HungaroMet mai kódja, és a visszateszt
+  pontossága a json `model.backtest` mezőjéből. Ha a választott forrásból
+  egyik napra sincs becslés, a kártya rejtve marad. A mai kódot a gyűjtő a
+  `front_code_LATEST.csv`-ből veszi (a recent zip csak tegnapig tart).
 
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 

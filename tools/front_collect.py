@@ -54,6 +54,9 @@ OBS_1H = f"{ODP}/weather/weather_reports/synoptic/hungary/hourly/csv/"
 OBS_10M = f"{ODP}/weather/weather_reports/synoptic/hungary/10_minutes/csv/"
 FRONT_RECENT = f"{ODP}/weather/weather_reports/frontcode/recent/front_code_akt.zip"
 FRONT_HIST = f"{ODP}/weather/weather_reports/frontcode/historical/front_code_LATEST_hist.zip"
+# A mai nap kódja: a napi fájl kb. délben jelenik meg, a recent zip csak
+# tegnapig tart.
+FRONT_TODAY = f"{ODP}/weather/weather_reports/frontcode/front_code_LATEST.csv"
 META_FILES = [
     f"{ODP}/weather/weather_reports/synoptic/hungary/meta/station_meta_auto.csv",
     f"{ODP}/weather/weather_reports/synoptic/hungary/meta/station_meta_auto_wind.csv",
@@ -246,8 +249,13 @@ def collect_frontcode(data, state):
             d, c = line.split(";")
             codes[d] = int(c)
     urls = [FRONT_RECENT] + ([] if state.get("frontcode_hist") else [FRONT_HIST])
-    for url in reversed(urls):  # előbb az archívum, aztán a friss felülírja
-        text = unzip_single(http_get(url)).decode("latin-1")
+    # sorrend: archívum, mai fájl, végül a recent zip (a lezárt napokra az a
+    # hiteles, ha a mai kódot utólag javítják)
+    sources = [(u, True) for u in reversed(urls)]
+    sources.insert(len(sources) - 1, (FRONT_TODAY, False))
+    for url, zipped in sources:
+        raw = http_get(url)
+        text = (unzip_single(raw) if zipped else raw).decode("latin-1")
         for line in text.splitlines():
             m = re.match(r"\s*(\d{4}-\d{2}-\d{2})\s*;\s*(-?\d+)\s*;", line)
             if m and int(m.group(2)) != -999:
