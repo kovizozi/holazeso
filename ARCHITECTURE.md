@@ -560,6 +560,53 @@ kellenek.
   kell; `--arome-vars mslpres,T2 --arome-max-runs 1` gyors próbához, `--only`
   egyes forrásokra). Open-Meteót helyben nem hív.
 
+## Front-jelző (2026-12-31, `tools/front_model.py`, `tools/front_model.json`)
+
+A front-modell 2. lépése: egy napi jelző, amely állomási idősorokból
+megmondja, mennyire "fronthatásos" egy nap. Mércéje a HungaroMet
+meteorológusának napi kódja (`frontcode`), mert ez a hazai, következetesen
+vezetett minősítés; a cél nem a kód utánzása, hanem egy mérhető, a
+mérésekre és az előrejelzésekre egyformán futtatható mutató.
+
+- **Bemenet**: a 74 nyomásmérő (p0-s) állomás órás tengerszinti nyomása,
+  hőmérséklete, relatív nedvessége, szele, széllökése és csapadéka. Ezek az
+  AROME-ban (`mslpres`, `T2`, `RelHum2`, `U10`/`V10`, `Wgust`, `PrecTot`) és
+  az Open-Meteóban is megvannak az állomások pontjain, így ugyanaz a jelző
+  fut a múlt mérésein és a jövő előrejelzésein.
+- **Jellemzők** (33, helyi UTC+1 naponként, az állomások mediánja vagy
+  aránya): nyomásszint, 3 és 24 órás nyomásváltozás, a nyomás szórása az
+  országban (gradiens), nyomásvölgy-átvonulás aránya, 3 és 24 órás hő- és
+  harmatpont-változás, szélforgás, szélirány-összetevők, széllökés, esős
+  állomások aránya, csapadékösszeg.
+- **Modell**: két logisztikus regresszió (C = 0,1, standardizálás, a hiányzó
+  jellemzőt a tanítóhalmaz átlaga pótolja): kétértékű (van/nincs fronthatás)
+  és négyosztályos (nincs / meleg jellegű 2, 4 / hideg jellegű 3, 5 /
+  kettős 6). Az együtthatók a `front_model.json`-ban vannak; az élesben futó
+  `predict()` csak numpyt használ, a tanításhoz kell a scikit-learn.
+- **Visszateszt** (évenkénti keresztvalidáció 2023-2025, két évből tanul, a
+  harmadikon mér; a részletes számok a json `backtest` mezőjében):
+  van/nincs találati arány 77-79% (átlag 77,8%), AUC 0,835-0,861, Brier
+  0,158; összevetésül a "holnap ugyanaz lesz, mint ma" alapvonal 63,7%, a
+  front-napok aránya 49,6%. Négy osztályon 66,8% (kiegyensúlyozva 55,4%):
+  a hideg jellegű frontot jól ismeri fel (134/225), a meleg jellegűt és a
+  kettőst gyengébben, ezeket gyakran "nincs"-nek vagy hidegnek mondja.
+- **Mit tanultunk**: a meteorológus kódját leginkább az esős állomások
+  aránya, a széllökés, az alacsony nyomásszint és az országos
+  nyomásgradiens jelzi előre; a hideg és meleg jelleget a déli szél
+  (v-összetevő) és a 24 órás hőmérséklet-változás választja szét. Az
+  önmagában vett nyomásváltozás gyengébb jel, mint vártuk. Az előző és a
+  következő nap jellemzőinek hozzáadása alig javít (AUC 0,856), ezért a
+  modell csak az adott nap adatait használja: így bármelyik előrejelzett
+  napra futtatható.
+- **Korlát**: a modell méréseken tanult. Az előrejelzésekre futtatva a
+  modellek saját torzítása (pl. az AROME több csapadékot vagy erősebb
+  lökéseket adhat) eltolhatja a valószínűséget; ezt a 3. lépés kalibrálja a
+  gyűjtött előrejelzés-archívumon.
+- **Újratanítás** (helyben): `python3 tools/front_model.py fetch --hist <mappa>`
+  (kb. 120 MB az odp.met.hu historikus archívumából), utána
+  `python3 tools/front_model.py fit --hist <mappa> --frontcode <frontcode.csv>`
+  (a `frontcode.csv` a `front-data` ágról). Kb. egy perc.
+
 ## PWA (`manifest.json`, `sw.js`, ikonok)
 
 Telepíthető appként (Android "Install", iOS "Add to Home Screen"). A
