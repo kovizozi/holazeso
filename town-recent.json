@@ -4,7 +4,7 @@
   "ajka": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 3.2,
+   "tomorrow_mm": 3.4,
    "tomorrow_prob": 90,
    "water": {
     "km": 33,
@@ -53,7 +53,7 @@
   "balatonboglar": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.3,
+   "tomorrow_mm": 5.0,
    "tomorrow_prob": 100,
    "water": {
     "km": 20,
@@ -67,7 +67,7 @@
   "balatonfured": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 7.1,
+   "tomorrow_mm": 7.8,
    "tomorrow_prob": 100,
    "water": {
     "km": 5,
@@ -88,7 +88,7 @@
   "barcs": {
    "last": "2026-12-22",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.9,
+   "tomorrow_mm": 1.6,
    "tomorrow_prob": 80,
    "week_mm": 0.8
   },
@@ -200,7 +200,7 @@
   "buk": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.4,
+   "tomorrow_mm": 2.8,
    "tomorrow_prob": 100,
    "water": {
     "km": 38,
@@ -228,7 +228,7 @@
   "celldomolk": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.4,
+   "tomorrow_mm": 2.5,
    "tomorrow_prob": 100,
    "week_mm": 5.1
   },
@@ -263,7 +263,7 @@
   "csorna": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.9,
+   "tomorrow_mm": 1.7,
    "tomorrow_prob": 83,
    "water": {
     "km": 31,
@@ -277,7 +277,7 @@
   "csurgo": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 2.5,
+   "tomorrow_mm": 7.5,
    "tomorrow_prob": 78,
    "water": {
     "km": 26,
@@ -424,7 +424,7 @@
   "fonyod": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.7,
+   "tomorrow_mm": 6.0,
    "tomorrow_prob": 100,
    "water": {
     "km": 29,
@@ -494,7 +494,7 @@
   "gyor": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.4,
+   "tomorrow_mm": 1.6,
    "tomorrow_prob": 80,
    "water": {
     "km": 0,
@@ -599,7 +599,7 @@
   "kaposvar": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.9,
+   "tomorrow_mm": 5.5,
    "tomorrow_prob": 98,
    "water": {
     "km": 60,
@@ -613,7 +613,7 @@
   "kapuvar": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.6,
+   "tomorrow_mm": 1.7,
    "tomorrow_prob": 90,
    "water": {
     "km": 32,
@@ -662,7 +662,7 @@
   "keszthely": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 3.0,
+   "tomorrow_mm": 4.7,
    "tomorrow_prob": 90,
    "water": {
     "km": 49,
@@ -746,14 +746,14 @@
   "kormend": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.6,
+   "tomorrow_mm": 3.7,
    "tomorrow_prob": 95,
    "week_mm": 10.2
   },
   "koszeg": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.3,
+   "tomorrow_mm": 2.1,
    "tomorrow_prob": 90,
    "water": {
     "km": 37,
@@ -781,7 +781,7 @@
   "lenti": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.3,
+   "tomorrow_mm": 5.7,
    "tomorrow_prob": 85,
    "water": {
     "km": 41,
@@ -795,7 +795,7 @@
   "letenye": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 6.8,
+   "tomorrow_mm": 6.5,
    "tomorrow_prob": 80,
    "water": {
     "km": 16,
@@ -823,7 +823,7 @@
   "marcali": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 6.5,
+   "tomorrow_mm": 7.0,
    "tomorrow_prob": 93,
    "water": {
     "km": 49,
@@ -949,7 +949,7 @@
   "mor": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 3.8,
+   "tomorrow_mm": 5.6,
    "tomorrow_prob": 98,
    "water": {
     "km": 36,
@@ -977,7 +977,7 @@
   "mosonmagyarovar": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.0,
+   "tomorrow_mm": 1.6,
    "tomorrow_prob": 35,
    "water": {
     "km": 31,
@@ -991,7 +991,7 @@
   "nagyatad": {
    "last": "2026-12-22",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.2,
+   "tomorrow_mm": 4.5,
    "tomorrow_prob": 83,
    "water": {
     "km": 46,
@@ -1005,7 +1005,7 @@
   "nagykanizsa": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.9,
+   "tomorrow_mm": 4.5,
    "tomorrow_prob": 80,
    "water": {
     "km": 26,
@@ -1089,7 +1089,7 @@
   "pannonhalma": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 2.2,
+   "tomorrow_mm": 1.4,
    "tomorrow_prob": 88,
    "water": {
     "km": 17,
@@ -1103,7 +1103,7 @@
   "papa": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.4,
+   "tomorrow_mm": 2.3,
    "tomorrow_prob": 93,
    "water": {
     "km": 42,
@@ -1250,7 +1250,7 @@
   "sarvar": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.5,
+   "tomorrow_mm": 3.1,
    "tomorrow_prob": 100,
    "water": {
     "km": 56,
@@ -1271,7 +1271,7 @@
   "siofok": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 5.2,
+   "tomorrow_mm": 4.4,
    "tomorrow_prob": 100,
    "water": {
     "km": 1,
@@ -1285,7 +1285,7 @@
   "sopron": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0,
+   "tomorrow_mm": 0.2,
    "tomorrow_prob": 60,
    "water": {
     "km": 6,
@@ -1418,7 +1418,7 @@
   "szentgotthard": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.6,
+   "tomorrow_mm": 3.7,
    "tomorrow_prob": 83,
    "week_mm": 10.0
   },
@@ -1439,7 +1439,7 @@
   "szigetvar": {
    "last": "2026-12-27",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 2.2,
+   "tomorrow_mm": 1.7,
    "tomorrow_prob": 88,
    "water": {
     "km": 54,
@@ -1481,7 +1481,7 @@
   "szombathely": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 0.7,
+   "tomorrow_mm": 3.6,
    "tomorrow_prob": 95,
    "water": {
     "km": 54,
@@ -1495,7 +1495,7 @@
   "tab": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 6.6,
+   "tomorrow_mm": 7.4,
    "tomorrow_prob": 100,
    "water": {
     "km": 20,
@@ -1523,7 +1523,7 @@
   "tapolca": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 3.9,
+   "tomorrow_mm": 4.7,
    "tomorrow_prob": 90,
    "water": {
     "km": 32,
@@ -1684,7 +1684,7 @@
   "veszprem": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 2.0,
+   "tomorrow_mm": 3.1,
    "tomorrow_prob": 100,
    "water": {
     "km": 20,
@@ -1705,14 +1705,14 @@
   "zalaegerszeg": {
    "last": "2026-12-25",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 1.9,
+   "tomorrow_mm": 2.9,
    "tomorrow_prob": 90,
    "week_mm": 6.0
   },
   "zalaszentgrot": {
    "last": "2026-12-24",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 4.3,
+   "tomorrow_mm": 4.9,
    "tomorrow_prob": 83,
    "water": {
     "km": 60,
@@ -1726,7 +1726,7 @@
   "zirc": {
    "last": "2026-12-28",
    "tomorrow": "2027-01-01",
-   "tomorrow_mm": 3.1,
+   "tomorrow_mm": 4.2,
    "tomorrow_prob": 93,
    "water": {
     "km": 39,
