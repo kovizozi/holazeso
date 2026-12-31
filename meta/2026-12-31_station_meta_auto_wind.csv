@@ -1,0 +1,26 @@
+StationNumber;StartDate; EndDate;Latitude;Longitude;Elevation;StationName                             ;RegioName             ;EOR
+        26327; 20010504;20261231; 46.8717;  17.7086;    104.2;Zánka                                   ;Veszprém              ;EOR
+        26328; 20120901;20261231; 46.8803;  17.7367;    105.0;Balatonakali                            ;Veszprém              ;EOR
+        26415; 20010504;20120622; 46.9489;  17.8833;    105.0;Balatonfüred                            ;Veszprém              ;EOR
+        26416; 20100805;20261231; 46.9106;  17.8267;    104.0;Örvényes                                ;Veszprém              ;EOR
+        26417; 20120622;20261231; 46.9519;  17.8933;    105.0;Balatonfüred                            ;Veszprém              ;EOR
+        26420; 20210729;20261231; 46.8528;  17.7842;    104.0;Balatonszemes platform                  ;Somogy                ;EOR
+        26422; 20240716;20261231; 46.8800;  17.8983;    105.0;Szántód kikötő                          ;Somogy                ;EOR
+        26505; 19951101;20001214; 46.7356;  17.2386;    110.7;Keszthely Tanyakereszt                  ;Zala                  ;EOR
+        26505; 20010425;20261231; 46.7356;  17.2386;    110.7;Keszthely Tanyakereszt                  ;Zala                  ;EOR
+        26613; 20010504;20261231; 46.7083;  17.3706;    104.2;Balatonmáriafürdő                       ;Somogy                ;EOR
+        26614; 20010504;20261231; 46.7853;  17.4369;    103.9;Szigliget                               ;Veszprém              ;EOR
+        26615; 20100701;20211109; 46.7575;  17.4294;    104.0;Szigliget cölöp                         ;Veszprém              ;EOR
+        26616; 20100501;20211110; 46.7333;  17.2764;    104.0;Keszthely cölöp                         ;Somogy                ;EOR
+        26619; 20210802;20261231; 46.7256;  17.2717;    104.0;Keszthely platform                      ;Somogy                ;EOR
+        26620; 20210809;20261231; 46.7458;  17.4050;    104.0;Szigliget platform                      ;Veszprém              ;EOR
+        26710; 19970924;20261231; 46.7492;  17.5525;    105.6;Fonyód                                  ;Somogy                ;EOR
+        26827; 20010504;20261231; 46.8189;  17.7892;    103.9;Balatonőszöd                            ;Somogy                ;EOR
+        26828; 20180910;20181002; 46.8144;  17.7678;    105.0;Balatonszemes móló                      ;Somogy                ;EOR
+        26830; 20240716;20261231; 46.8153;  17.7675;    105.0;Balatonszemes kikötő                    ;Somogy                ;EOR
+        35519; 20010504;20261231; 47.0289;  18.0258;    104.0;Balatonalmádi                           ;Veszprém              ;EOR
+        36100; 19950502;20261231; 46.9108;  18.0408;    107.2;Siófok                                  ;Somogy                ;EOR
+        36110; 20010504;20261231; 46.9869;  18.1611;    104.3;Balatonaliga                            ;Somogy                ;EOR
+        36111; 20100501;20211103; 46.9433;  18.0206;    104.0;Siófok cölöp                            ;Somogy                ;EOR
+        36115; 20210331;20261231; 46.9122;  18.0425;    101.0;Siófok kikötő                           ;Somogy                ;EOR
+        36116; 20210730;20261231; 46.9464;  18.0119;    104.0;Siófok platform                         ;Somogy                ;EOR
