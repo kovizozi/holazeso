@@ -37,6 +37,9 @@ import zipfile
 
 import numpy as np
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from front_collect import P0_STATIONS  # noqa: E402  (stdlib-only modul)
+
 HIST_URL = "https://odp.met.hu/climate/observations_hungary/hourly/historical/"
 UA = "holazeso-front-model/1.0"
 VARS = ["t", "p", "p0", "u", "r", "fs", "fsd", "fx", "fxd", "we", "ta"]
@@ -47,16 +50,6 @@ MODEL_JSON = pathlib.Path(__file__).with_name("front_model.json")
 # frontcode -> csoport: 0 nincs, 1 meleg jellegű, 2 hideg jellegű, 3 kettős
 GROUP = {1: 0, 2: 1, 4: 1, 3: 2, 5: 2, 6: 3}
 GROUP_NAMES = ["nincs", "meleg", "hideg", "kettős"]
-# Az állomások, amelyek tengerszinti nyomást (p0) is mérnek (2026-12-31).
-P0_STATIONS = (
-    "13711 15310 16204 16414 17809 23201 23703 24423 24510 24709 25820 26505 "
-    "26514 27815 28700 33720 34233 34234 34429 34500 35116 35122 35315 35418 "
-    "36100 36301 36500 36709 37402 37613 38305 38528 38537 39115 42708 43613 "
-    "43617 44121 44214 44505 44527 44811 46214 46304 46400 47606 47710 48101 "
-    "51705 52313 52523 52614 52733 52744 53101 53215 53521 54309 55211 55405 "
-    "55507 56312 57202 57311 58116 62612 63101 63306 63413 63502 64310 64711 "
-    "66522 72618"
-).split()
 
 
 # ---------------------------------------------------------------- jellemzők

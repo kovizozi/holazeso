@@ -1136,6 +1136,14 @@ noscript .about {
   margin: var(--sp-2) auto;
 }
 
+/* Keskeny (320 px-es) telefonon a három gomb csak szűkebb belső margóval fér ki. */
+@container (max-width: 300px) {
+  .vz-seg.stats-front-seg button {
+    padding-left: var(--sp-1);
+    padding-right: var(--sp-1);
+  }
+}
+
 .stats-front-days {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 610px;
@@ -1144,6 +1152,22 @@ noscript .about {
 
 .stats-front-chart {
   margin-top: var(--sp-3);
+}
+
+.stats-front-legend {
+  color: var(--fg);
+}
+
+.front-legend-item {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0 var(--sp-1);
+}
+
+.front-sw {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
 }
 
 .stats-temp-bars svg,

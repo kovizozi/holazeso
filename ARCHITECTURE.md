@@ -619,8 +619,15 @@ mérésekre és az előrejelzésekre egyformán futtatható mutató.
   nyomás-, nyomásváltozás-, hőmérséklet-, lökés- és esősállomás-arány
   idősor forrásonként, valamint a HungaroMet utolsó kódjai. A sparse
   checkoutban hiányzó legújabb AROME/Open-Meteo-fájlt `git show`-val olvassa.
-  Az első napokban a "ma" értéke hiányozhat, mert a mérési archívum
-  2026-12-30 délelőtt indult (a 24 órás változásokhoz kell az előző nap).
+  2027-01-02 óta a mérésekből az elmúlt 15 napot értékeli (a kártya 14 napra
+  néz vissza), és az Open-Meteo-forrás a 16 napos `openmeteo-long/` lekérést
+  használja. A 2026. decemberi hiányzó órás méréseket (12-01-től 12-30
+  délelőttig) egyszer, kézzel pótoltuk a 74 állomásra az odp.met.hu
+  historikus archívumából (a meglévő szinoptikus sorokat nem írtuk felül).
+- **Hosszú Open-Meteo** (`openmeteo-long/`, 2027-01-02): a gyűjtő külön kéri
+  a 74 nyomásmérő állomásra a front-jelző 7 bemenetét 16 napra (a 14 napnál
+  hosszabb kérés kétszeres kvóta: 148 egység futásonként). A rövid, 3 napos,
+  minden pontra szóló `openmeteo/` marad a modellek méréséhez.
 - **Kártya** (`index.html` `#stats-front`, `script.js` "Front-jelzés", 4.
   lépés): a statisztika-panel 2 x 2-es rácsa alatt, a teljes szélességben
   (`.stats-card-wide`). Országos, nem a keresett helyre szól; a
@@ -630,9 +637,15 @@ mérésekre és az előrejelzésekre egyformán futtatható mutató.
   valószínűség átlaga), AROME, Open-Meteo. Három nap (ma, holnap,
   holnapután) oszloppal, százalékkal és szóval (>= 70% valószínű, >= 40%
   lehetséges, alatta nem valószínű) és a legvalószínűbb típussal; alatta az
-  országos légnyomás-görbe (az elmúlt 24 óra mérése fekete, az előrejelzés
-  kék, a "most" szaggatott), a HungaroMet mai kódja, és a visszateszt
-  pontossága a json `model.backtest` mezőjéből. Ha a választott forrásból
+  országos légnyomás-görbe (2027-01-02 óta az elmúlt 14 nap mérése fekete,
+  az előrejelzés kék, ameddig tart: Open-Meteo 16 nap, AROME 2 nap; a "most"
+  szaggatott), mögötte helyi naponkénti sávokkal: a múltban és ma a
+  HungaroMet kódja (hideg jellegű: kitöltés, meleg: sraffozás, kettős:
+  kettős sraffozás, a `#front-hatch`/`#front-cross` minták az `index.html`
+  közös SVG-defs-ében; üres: nem volt front), előre a választott forrásból
+  számolt jelzés (>= 50%-nál a legvalószínűbb típus, halványabban); a sávok
+  `<title>`-je mondja meg a napot és a forrást. Utána a HungaroMet mai kódja,
+  és a visszateszt pontossága a json `model.backtest` mezőjéből. Ha a választott forrásból
   egyik napra sincs becslés, a kártya rejtve marad. A mai kódot a gyűjtő a
   `front_code_LATEST.csv`-ből veszi (a recent zip csak tegnapig tart).
 

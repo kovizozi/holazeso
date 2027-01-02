@@ -3,7 +3,8 @@
 A front-data ág munkapéldányából (ld. front_collect.py) dolgozik:
   - mérés:      obs-1h/ napi fájlok (az elmúlt napok);
   - AROME:      a legújabb arome/ futás;
-  - Open-Meteo: a legújabb openmeteo/ lekérés.
+  - Open-Meteo: a legújabb openmeteo-long/ (16 napos) lekérés, ha nincs,
+                az openmeteo/ (3 napos).
 
 Forrásonként összerak egy órás állomási idősort: a már lezajlott órákra a
 mérést, utána az előrejelzést. Erre futtatja a tools/front_model.json
@@ -34,10 +35,10 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import front_model as fm  # noqa: E402
 
-DAYS_BACK = 2      # ennyi lezajlott napot értékel a mérésekből
-DAYS_AHEAD = 3     # ma és a következő napok (amennyit az előrejelzés lefed)
+DAYS_BACK = 15     # ennyi lezajlott nap a mérésekből (a kártya görbéje 2 hétre néz vissza)
+DAYS_AHEAD = 17    # ma és a következő napok (amennyit az előrejelzés lefed)
 MAX_MISSING = 4    # ennél több hiányzó jellemzőnél a napra nincs becslés
-SERIES_KEYS = ("p0", "dp3", "t", "gust", "rfrac")
+SERIES_KEYS = ("p0",)  # a kártya görbéje; a többi jellemző a napi becslésben van
 
 
 def utc(s):
@@ -162,7 +163,8 @@ def evaluate(A, t0, model, days):
         date = (t0 + dt.timedelta(days=d)).date().isoformat()
         if missing > MAX_MISSING:
             out[date] = None
-            print(f"  {date}: {missing} jellemző hiányzik, nincs becslés", file=sys.stderr)
+            if missing < len(model["features"]):
+                print(f"  {date}: {missing} jellemző hiányzik, nincs becslés", file=sys.stderr)
             continue
         out[date] = {"p_front": round(float(pf[d]), 3),
                      "p_type": dict(zip(fm.GROUP_NAMES, (round(float(x), 3) for x in pt[d]))),
@@ -208,8 +210,9 @@ def main(argv=None):
     days, series = evaluate(obs, t0, model, days_obs + [d_today])
     result["sources"]["obs"] = {"days": days, "series": series}
 
-    for name, prefix, fill in (("arome", "arome", fill_arome), ("openmeteo", "openmeteo", fill_openmeteo)):
-        names = store.names(prefix)
+    for name, prefixes, fill in (("arome", ("arome",), fill_arome),
+                                 ("openmeteo", ("openmeteo-long", "openmeteo"), fill_openmeteo)):
+        names = next((store.names(p) for p in prefixes if store.names(p)), [])
         if not names:
             continue
         src = store.read(names[-1])
@@ -219,6 +222,9 @@ def main(argv=None):
             print(f"[{name}] túl régi: {names[-1]}", file=sys.stderr)
             continue
         days, series = evaluate(A, t0, model, days_fc)
+        # az előrejelzés végén túli napok nem kellenek (nem "hiányos", csak nincs)
+        while days and list(days.values())[-1] is None:
+            days.pop(list(days)[-1])
         result["sources"][name] = {"file": names[-1], "ref": ref.strftime("%Y-%m-%dT%H:%MZ"),
                                    "days": days, "series": series}
 

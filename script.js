@@ -2646,17 +2646,47 @@ function renderFrontChart(container, data, src) {
   drawFrontChart(container, data, src, Math.round(container.clientWidth) || 300);
 }
 
-// Országos (állomás-medián) tengerszinti légnyomás: az elmúlt 24 óra mérése
-// fekete vonallal, utána a választott előrejelzés kékkel. A napfordulókat
-// függőleges vonal és a nap neve jelöli, a "most"-ot szaggatott vonal.
+// Országos (állomás-medián) tengerszinti légnyomás: az elmúlt két hét mérése
+// fekete vonallal, utána a választott előrejelzés kékkel, ameddig tart (az
+// Open-Meteo 16 nap, az AROME 2 nap). A háttérsávok helyi naponként mutatják
+// a fronthatást: a múltban és ma a HungaroMet meteorológusának napi kódja,
+// ahol az még nincs (előre), a választott forrásból számolt jelzés (ha
+// legalább 50%, a legvalószínűbb típus). Hideg: kitöltés, meleg: sraffozás,
+// kettős: kettős sraffozás, üres: nem volt (nem várható) front.
+const FRONT_BACK_DAYS = 14;
+const FRONTCODE_KIND = { 1: "nincs", 2: "meleg", 3: "hideg", 4: "meleg", 5: "hideg", 6: "kettős" };
+const FRONT_BAND_FILL = {
+  hideg: `fill="var(--accent)" fill-opacity="0.22"`,
+  meleg: `fill="url(#front-hatch)" fill-opacity="0.55"`,
+  "kettős": `fill="url(#front-cross)" fill-opacity="0.55"`,
+};
+
+function frontBandKind(data, src, date, today) {
+  const code = data.frontcode?.[date];
+  if (code && date <= today) return { kind: FRONTCODE_KIND[code], label: `HungaroMet: ${FRONTCODE_LABELS[code]}`, official: true };
+  if (date < today) return null;
+  const d = frontDays(data, src)[date];
+  if (!d) return null;
+  const pct = Math.round(d.p_front * 100);
+  if (d.p_front < 0.5) return { kind: "nincs", label: `jelzés: ${pct}%, front nem valószínű`, official: false };
+  const [k] = Object.entries(d.p_type).filter(([k]) => k !== "nincs").sort((x, y) => y[1] - x[1])[0];
+  return { kind: k, label: `jelzés: ${pct}%, ${FRONT_TYPE_LABELS[k]}`, official: false };
+}
+
 function drawFrontChart(container, data, src, W) {
   const note = document.getElementById("stats-front-chart-note");
+  const legend = document.getElementById("stats-front-legend");
   const start = Date.parse(data.series_start);
+  const H_MS = 3600000;
   const obs = data.sources?.obs?.series?.p0 || [];
   const fc = frontSeries(data, src) || [];
-  const obsEnd = Math.round((Date.parse(data.obs_until) - start) / 3600000);
+  const obsEnd = Math.round((Date.parse(data.obs_until) - start) / H_MS);
   const now = Date.now();
-  const i0 = Math.max(0, Math.round((now - start) / 3600000) - 24);
+  const today = budapestDate(new Date(now));
+  const hourOf = i => Number(new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", hour: "numeric", hourCycle: "h23" }).format(new Date(start + i * H_MS)));
+  // a kezdet: a FRONT_BACK_DAYS nappal korábbi helyi éjfél (vagy az adat eleje)
+  let i0 = Math.max(0, Math.round((now - start) / H_MS) - FRONT_BACK_DAYS * 24 - 24);
+  while (i0 < obs.length && hourOf(i0) !== 0) i0++;
   const pts = [];
   for (let i = i0; i < Math.max(obs.length, fc.length); i++) {
     const v = i <= obsEnd ? obs[i] : fc[i];
@@ -2665,42 +2695,73 @@ function drawFrontChart(container, data, src, W) {
   if (pts.length < 6) {
     container.innerHTML = "";
     note.textContent = "";
+    legend.hidden = true;
     return;
   }
   const fs = statsSvgFont(W), k = fs / 12;
-  const H = Math.min(Math.max(140, Math.round(W * 0.28)), 220);
-  const padL = Math.round(44 * k), padR = 4, top = Math.round(10 * k), base = H - Math.round(22 * k);
-  const iMin = pts[0].i, iMax = pts[pts.length - 1].i;
+  const H = Math.min(Math.max(210, Math.round(W * 0.3)), 260);
+  const padL = Math.round(40 * k), padR = 4, top = Math.round(8 * k), base = H - Math.round(22 * k);
+  const iMin = i0, iMax = pts[pts.length - 1].i;
   const lo = Math.floor(Math.min(...pts.map(p => p.v)) - 1), hi = Math.ceil(Math.max(...pts.map(p => p.v)) + 1);
   const x = i => padL + ((i - iMin) / Math.max(1, iMax - iMin)) * (W - padL - padR);
   const y = v => base - ((v - lo) / (hi - lo)) * (base - top);
   const path = arr => arr.map((p, j) => `${j ? "L" : "M"}${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
-  const o = pts.filter(p => p.obs), f = pts.filter(p => !p.obs);
-  if (o.length && f.length) f.unshift(o[o.length - 1]);
-  let body = `<line x1="${padL}" y1="${base + 0.5}" x2="${W}" y2="${base + 0.5}" stroke="var(--border)" stroke-width="1"></line>`;
-  for (const v of [lo, hi]) {
+
+  // helyi napok: [kezdő óra, dátum]
+  const days = [];
+  for (let i = iMin; i <= iMax; i++) {
+    if (i === iMin || hourOf(i) === 0) days.push({ i, date: budapestDate(new Date(start + i * H_MS)) });
+  }
+  let bands = "", ticks = "";
+  const kinds = new Set();
+  days.forEach((d, j) => {
+    const x0 = x(d.i), x1 = x(j + 1 < days.length ? days[j + 1].i : iMax);
+    const b = frontBandKind(data, src, d.date, today);
+    const [, mm, dd] = d.date.split("-");
+    const title = `${Number(mm)}. ${Number(dd)}. ${b ? b.label : "nincs adat"}`;
+    if (b && b.kind !== "nincs") {
+      kinds.add(b.kind);
+      bands += `<rect x="${x0.toFixed(1)}" y="${top}" width="${Math.max(0, x1 - x0).toFixed(1)}" height="${base - top}" ${FRONT_BAND_FILL[b.kind]}${b.official ? "" : ` opacity="0.6"`}><title>${title}</title></rect>`;
+    } else {
+      bands += `<rect x="${x0.toFixed(1)}" y="${top}" width="${Math.max(0, x1 - x0).toFixed(1)}" height="${base - top}" fill="transparent"><title>${title}</title></rect>`;
+    }
+  });
+  // dátumfeliratok: annyi naponta, amennyi kifér ("12. 24.")
+  const dayW = (W - padL - padR) / Math.max(1, (iMax - iMin) / 24);
+  const labW = measureTextPx("12. 24.", fs, container) + 6;
+  const step = [1, 2, 3, 7].find(s => s * dayW >= labW) || 14;
+  const todayIdx = days.findIndex(d => d.date === today);
+  days.forEach((d, j) => {
+    if (d.i === iMin && hourOf(d.i) !== 0) return;
+    if ((j - (todayIdx >= 0 ? todayIdx : 0)) % step !== 0) return;
+    const [, mm, dd] = d.date.split("-");
+    const label = `${Number(mm)}. ${Number(dd)}.`;
+    ticks += `<line x1="${x(d.i).toFixed(1)}" y1="${base}" x2="${x(d.i).toFixed(1)}" y2="${base + 4}" stroke="var(--fg)" stroke-width="1"></line>`;
+    if (x(d.i) + labW / 2 <= W && x(d.i) - labW / 2 >= 0) {
+      ticks += `<text class="stats-svg-text" x="${x(d.i).toFixed(1)}" y="${base + Math.round(17 * k)}" text-anchor="middle">${label}</text>`;
+    }
+  });
+  let body = bands + `<line x1="${padL}" y1="${base + 0.5}" x2="${W}" y2="${base + 0.5}" stroke="var(--border)" stroke-width="1"></line>` + ticks;
+  for (const v of [lo, Math.round((lo + hi) / 2), hi]) {
     body += `<text class="stats-svg-text" x="${padL - 6}" y="${(y(v) + fs / 3).toFixed(1)}" text-anchor="end">${v}</text>`;
   }
-  // helyi éjfélek (Europe/Budapest), a nap nevével
-  for (let i = iMin; i <= iMax; i++) {
-    const t = new Date(start + i * 3600000);
-    const hh = new Intl.DateTimeFormat("hu-HU", { timeZone: "Europe/Budapest", hour: "numeric", hourCycle: "h23" }).format(t);
-    if (Number(hh) !== 0) continue;
-    const label = HU_WEEKDAYS[new Date(budapestDate(t) + "T12:00Z").getUTCDay()];
-    body += `<line x1="${x(i).toFixed(1)}" y1="${top}" x2="${x(i).toFixed(1)}" y2="${base}" stroke="var(--border)" stroke-width="1"></line>`;
-    if (x(i) + 4 + label.length * fs * 0.55 <= W) {
-      body += `<text class="stats-svg-text" x="${(x(i) + 4).toFixed(1)}" y="${base + Math.round(16 * k)}">${label}</text>`;
-    }
-  }
-  const iNow = (now - start) / 3600000;
+  const iNow = (now - start) / H_MS;
   if (iNow > iMin && iNow < iMax) {
     body += `<line x1="${x(iNow).toFixed(1)}" y1="${top}" x2="${x(iNow).toFixed(1)}" y2="${base}" stroke="var(--fg)" stroke-width="1" stroke-dasharray="2 2"></line>`;
   }
+  const o = pts.filter(p => p.obs), f = pts.filter(p => !p.obs);
+  if (o.length && f.length) f.unshift(o[o.length - 1]);
   if (o.length > 1) body += `<path d="${path(o)}" fill="none" stroke="var(--fg)" stroke-width="2"></path>`;
   if (f.length > 1) body += `<path d="${path(f)}" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>`;
   const last = pts[pts.length - 1], firstP = pts[0];
-  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="--svg-fs:${fs}px" role="img" aria-label="Országos légnyomás: ${Math.round(firstP.v)} hPa-ról ${Math.round(last.v)} hPa-ra a látható időszakban.">${body}</svg>`;
-  note.textContent = "Légnyomás (hPa, országos medián): fekete a mért, kék az előrejelzett, szaggatott vonal: most.";
+  const endDate = budapestDate(new Date(start + iMax * H_MS)).split("-");
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="--svg-fs:${fs}px" role="img" aria-label="Országos légnyomás ${FRONT_BACK_DAYS} nappal ezelőttől ${Number(endDate[1])}. ${Number(endDate[2])}.-ig: ${Math.round(firstP.v)} hPa-ról ${Math.round(last.v)} hPa-ra. A háttérsávok a fronthatásos napokat jelölik.">${body}</svg>`;
+  note.textContent = "Légnyomás (hPa, országos medián): fekete a mért, kék az előrejelzett, szaggatott vonal: most. A sávok a múltban a HungaroMet meteorológusának napi minősítése, előre a választott előrejelzésből számolt jelzés (halványabb).";
+  const sw = kind => `<svg class="front-sw" viewBox="0 0 14 14" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="13" ${FRONT_BAND_FILL[kind]} stroke="var(--border)"></rect></svg>`;
+  const item = (svg, text) => `<span class="front-legend-item">${svg} ${text}</span>`;
+  legend.innerHTML = item(sw("hideg"), "hideg jellegű") + item(sw("meleg"), "meleg jellegű") + item(sw("kettős"), "kettős") +
+    item(`<svg class="front-sw" viewBox="0 0 14 14" aria-hidden="true"><rect x="0.5" y="0.5" width="13" height="13" fill="none" stroke="var(--border)"></rect></svg>`, "nincs front");
+  legend.hidden = false;
 }
 
 // ---- UI-vezérlés ----

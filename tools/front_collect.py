@@ -91,9 +91,29 @@ OPENMETEO_HOURLY = [
     "temperature_850hPa", "geopotential_height_850hPa",
 ]
 OPENMETEO_CHUNK = 100
+# Hosszú távú Open-Meteo (a front-kártya "előre, amennyire lehet" görbéjéhez):
+# csak a front-jelző bemenetei, csak a nyomásmérő állomásokra, 16 napra. A 14
+# napnál hosszabb kérés kétszeres kvótát számol: 74 pont x 2 = 148 egység
+# futásonként, naponta kb. 600 (a keret 10 000).
+OPENMETEO_LONG_HOURLY = [
+    "pressure_msl", "temperature_2m", "relative_humidity_2m", "wind_speed_10m",
+    "wind_direction_10m", "wind_gusts_10m", "precipitation",
+]
+OPENMETEO_LONG_DAYS = 16
 GRID_LATS = [45.5 + 0.5 * i for i in range(7)]   # 45.5 ... 48.5
 GRID_LONS = [16.0 + 0.5 * i for i in range(15)]  # 16.0 ... 23.0
 SEEN_KEEP_DAYS = 3
+# A tengerszinti nyomást (p0) is mérő állomások (2026-12-31); a front-jelző
+# (front_model.py) ezekre tanult, és ezekre fut.
+P0_STATIONS = (
+    "13711 15310 16204 16414 17809 23201 23703 24423 24510 24709 25820 26505 "
+    "26514 27815 28700 33720 34233 34234 34429 34500 35116 35122 35315 35418 "
+    "36100 36301 36500 36709 37402 37613 38305 38528 38537 39115 42708 43613 "
+    "43617 44121 44214 44505 44527 44811 46214 46304 46400 47606 47710 48101 "
+    "51705 52313 52523 52614 52733 52744 53101 53215 53521 54309 55211 55405 "
+    "55507 56312 57202 57311 58116 62612 63101 63306 63413 63502 64310 64711 "
+    "66522 72618"
+).split()
 USER_AGENT = "holazeso-front-collector/1.0"
 
 
@@ -403,45 +423,52 @@ def collect_arome(data, state, pts, only_vars=None, max_runs=4):
 
 # ---------------------------------------------------------------- Open-Meteo
 
-def openmeteo_request(chunk):
+def openmeteo_request(chunk, hourly=OPENMETEO_HOURLY, days=3):
     q = (f"{OPENMETEO_URL}?latitude={','.join(f'{p[1]:.4f}' for p in chunk)}"
          f"&longitude={','.join(f'{p[2]:.4f}' for p in chunk)}"
-         f"&hourly={','.join(OPENMETEO_HOURLY)}&past_days=1&forecast_days=3"
+         f"&hourly={','.join(hourly)}&past_days=1&forecast_days={days}"
          f"&timezone=GMT&wind_speed_unit=ms")
     return json.loads(http_get(q, timeout=90))
 
 
-def collect_openmeteo(data, pts, fixture=None):
+def collect_openmeteo(data, pts, fixture=None, long=False):
+    """Rövid (3 nap, minden pont, 14 változó, a modellek méréséhez) vagy
+    hosszú (16 nap, a nyomásmérő állomások, a front-jelző bemenetei)."""
+    hourly = OPENMETEO_LONG_HOURLY if long else OPENMETEO_HOURLY
+    days = OPENMETEO_LONG_DAYS if long else 3
+    subdir = "openmeteo-long" if long else "openmeteo"
     points = point_list(pts)
+    if long:
+        points = [p for p in points if p[0].startswith("s:") and p[0][2:] in P0_STATIONS]
     responses = []
     if fixture:
         responses = json.loads(Path(fixture).read_text(encoding="utf-8"))
         responses = responses if isinstance(responses, list) else [responses]
     else:
         for i in range(0, len(points), OPENMETEO_CHUNK):
-            r = openmeteo_request(points[i:i + OPENMETEO_CHUNK])
+            r = openmeteo_request(points[i:i + OPENMETEO_CHUNK], hourly, days)
             responses += r if isinstance(r, list) else [r]
             time.sleep(2)
     if len(responses) != len(points):
         raise RuntimeError(f"Open-Meteo: {len(points)} pontra {len(responses)} válasz")
     times = responses[0]["hourly"]["time"]
-    vars_, elev, units = {v: [] for v in OPENMETEO_HOURLY}, [], responses[0].get("hourly_units", {})
+    vars_, elev, units = {v: [] for v in hourly}, [], responses[0].get("hourly_units", {})
     for r in responses:
         h = r["hourly"]
         if h["time"] != times:
             raise RuntimeError("Open-Meteo: eltérő időtengely a pontok között")
         elev.append(r.get("elevation"))
-        for v in OPENMETEO_HOURLY:
+        for v in hourly:
             vars_[v].append(h.get(v))
     now = utcnow()
     out = {
         "source": "Open-Meteo.com (best_match)", "fetched_at": iso(now), "times": times,
         "ids": [p[0] for p in points], "elevation": elev,
-        "units": {v: units.get(v) for v in OPENMETEO_HOURLY}, "vars": vars_,
+        "units": {v: units.get(v) for v in hourly}, "vars": vars_,
     }
-    path = data / "openmeteo" / now.strftime("%Y") / now.strftime("%m") / f"{now.strftime('%Y%m%d_%H')}.json.xz"
+    path = data / subdir / now.strftime("%Y") / now.strftime("%m") / f"{now.strftime('%Y%m%d_%H')}.json.xz"
     write_json_xz(path, out)
-    log(f"[openmeteo] {len(points)} pont, {len(times)} óra -> {path.relative_to(data)}")
+    log(f"[{subdir}] {len(points)} pont, {len(times)} óra -> {path.relative_to(data)}")
 
 
 # ---------------------------------------------------------------- fő
@@ -452,7 +479,7 @@ def main():
     ap.add_argument("--arome-vars", help="csak ezek az AROME-változók (teszthez), vesszővel")
     ap.add_argument("--arome-max-runs", type=int, default=4)
     ap.add_argument("--openmeteo-fixture", help="Open-Meteo válasz fájlból, hálózat nélkül (teszt)")
-    ap.add_argument("--only", help="csak ezek a források, vesszővel: obs-1h,obs-10m,meta,frontcode,arome,openmeteo")
+    ap.add_argument("--only", help="csak ezek a források, vesszővel: obs-1h,obs-10m,meta,frontcode,arome,openmeteo,openmeteo-long")
     args = ap.parse_args()
 
     data = Path(args.data)
@@ -488,6 +515,8 @@ def main():
     run("arome", lambda: collect_arome(data, state, pts, only_vars, args.arome_max_runs))
     if use_om:
         run("openmeteo", lambda: collect_openmeteo(data, pts, args.openmeteo_fixture))
+        if not args.openmeteo_fixture:
+            run("openmeteo-long", lambda: collect_openmeteo(data, pts, long=True))
     else:
         log("[openmeteo] kihagyva (csak az Actionben, FRONT_OPENMETEO=1)")
 
